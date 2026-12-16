@@ -44,7 +44,7 @@ export function ContactForm() {
         <WhatsAppIcon className="text-xl" /> Send via WhatsApp
       </button>
       <p className="text-sm text-muted">This opens WhatsApp with your message prefilled — tap send in WhatsApp to deliver it.</p>
-      <p aria-live="polite" className={cn("rounded-2xl bg-leaf/10 px-5 py-4 text-sm text-botanical", !opened && "sr-only")}>
+      <p aria-live="polite" className={cn("rounded-md bg-sage/25 px-5 py-4 text-sm text-botanical", !opened && "sr-only")}>
         {opened ? "WhatsApp has been opened with your message. Please tap send in WhatsApp to reach our team." : ""}
       </p>
     </form>

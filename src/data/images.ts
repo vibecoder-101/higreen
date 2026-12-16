@@ -6,7 +6,7 @@
  */
 export const images = {
   /** Supplied by Hi Greens (cropped from the owner's hero mockup). */
-  hero: { src: "/images/farm/hero-hydroponic-greenhouse.png", alt: "Rows of leafy greens growing in a sunlit hydroponic greenhouse" },
+  hero: { src: "/images/farm/hero-hydroponic-greenhouse.jpg", alt: "Rows of leafy greens growing in a sunlit hydroponic greenhouse" },
   farmWide: { src: "/images/farm/farm-wide-view.jpg", alt: "A row of polyhouses beside green fields and coconut palms" },
   channels: { src: "/images/farm/hydroponic-channels.jpg", alt: "Lettuce growing in white hydroponic channels" },
   greensCloseup: { src: "/images/farm/leafy-greens-closeup.jpg", alt: "Young lettuce plants growing in hydroponic channels" },
@@ -15,19 +15,18 @@ export const images = {
   seedlings: { src: "/images/farm/03_hydroponic_seedlings.jpg", alt: "Young leafy seedlings growing from net pots in a white hydroponic channel" },
   seedlingCloseup: { src: "/images/farm/seedling-closeup.jpg", alt: "A young seedling with dew drops rising from dark soil" },
   greenhouseRows: { src: "/images/farm/greenhouse-rows.jpg", alt: "Rows of green and red lettuce under a greenhouse roof at sunrise" },
-  homeBasket: { src: "/images/farm/home-basket.jpg", alt: "A basket of fresh herbs, lettuce and spinach in a home kitchen" },
+  localFarm: { src: "/images/farm/farm-sunrise.jpg", alt: "Sunrise over green fields and coconut palms" },
   farmStory: { src: "/images/farm/farm-story-greenhouse.jpg", alt: "Rows of green and red lettuce in hydroponic channels inside a greenhouse at sunset" },
   produceHero: { src: "/images/farm/produce-hero.jpg", alt: "Misting sprays over rows of lettuce inside a greenhouse" },
   finalCta: { src: "/images/farm/final-cta.jpg", alt: "A hand lifting a fresh lettuce with its roots from a hydroponic channel" },
   pathwayHome: { src: "/images/farm/pathway-home.jpg", alt: "A wicker basket of spinach, kale, chard and bok choy on a wooden kitchen counter in warm daylight" },
   aboutApproach: { src: "/images/farm/02_leafy_greens_water_system.jpg", alt: "Fresh lettuce growing over the circulating water of a hydroponic system" },
-  orderHero: { src: "/images/farm/order-hero.jpg", alt: "Fresh greens packed in clear Hi Greens boxes" },
+  orderHero: { src: "/images/farm/home-basket.jpg", alt: "A basket of fresh herbs, lettuce and spinach in a home kitchen" },
   contactHero: { src: "/images/farm/contact-hero.jpg", alt: "Polyhouses among coconut palms in early morning light" },
   pathwayBusiness: { src: "/images/business/pathway-business.jpg", alt: "A chef in a restaurant kitchen holding a crate of fresh leafy greens beside racks of growing lettuce" },
   businessHero: { src: "/images/farm/01_polyhouse_leafy_greens.jpg", alt: "Rows of green and red lettuce growing in hydroponic channels inside a sunlit polyhouse" },
   b2bChef: { src: "/images/farm/04_chef_fresh_greens.jpg", alt: "A chef handling fresh leafy greens in a commercial kitchen" },
-  enquiryLettuce: { src: "/images/business/enquiry-lettuce.png", alt: "" },
-  franchise: { src: "/images/farm/05_wide_polyhouse_franchise.jpg", alt: "A wide polyhouse with long rows of green and red lettuce in hydroponic channels" },
+  franchise: { src: "/images/farm/seedling-trays.jpg", alt: "Young leafy plants growing from net pots along white hydroponic channels" },
 } as const;
 
 /** Square farm tiles for the Instagram section. */

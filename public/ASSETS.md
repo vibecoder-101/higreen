@@ -71,3 +71,8 @@ Supplied by the owner; AI-upscaled (ESRGAN) from the small originals, filenames 
 | farm/03_hydroponic_seedlings.jpg | Our Farming — "Shelter, light and attention." |
 | farm/04_chef_fresh_greens.jpg | Business — B2B Supply |
 | farm/05_wide_polyhouse_franchise.jpg | Business — Franchise section banner |
+
+## Image quality pass (17 Dec 2026)
+- Farm, Instagram and home-pathway photos re-processed from the smallest untouched originals with 4xNomosWebPhoto (Phhofm/models), colour matched to the source. These sources are only 170–1000 px wide: replace with full-resolution photos when available.
+- Products reframed to 1:1; white-background shots placed on Soft Ivory.
+- Retired: 05_wide_polyhouse_franchise (72 px tall source), order-hero (illegible label), enquiry-lettuce. Restored from the earlier ZIP: business/franchise, farm/seedling-trays, farm/farm-sunrise.

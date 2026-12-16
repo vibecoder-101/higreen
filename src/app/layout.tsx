@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/config/site";
 import { INTRO_STORAGE_KEY } from "@/lib/utils";
 import { Header } from "@/components/navigation/Header";
@@ -7,8 +7,16 @@ import { Footer } from "@/components/navigation/Footer";
 import { StickyWhatsApp } from "@/components/navigation/StickyWhatsApp";
 import "./globals.css";
 
-const serif = DM_Serif_Display({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-dm-serif", display: "swap" });
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+// Self-hosted (OFL) so builds and first paint never depend on Google Fonts.
+const serif = localFont({
+  src: [
+    { path: "../fonts/dm-serif-display-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/dm-serif-display-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-dm-serif",
+  display: "swap",
+});
+const sans = localFont({ src: "../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

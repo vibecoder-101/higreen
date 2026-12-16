@@ -26,18 +26,11 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain (canonical URLs, sitemap, Op
 
 `email` and `mapEmbedUrl` are `null` and not rendered until real values are supplied.
 
-## Cinematic intro
+## Opening film and animation
 
-`src/components/intro/CinematicIntro.tsx` — a ~24s GSAP timeline (9 scenes) on the first visit to `/` per browser session.
-
-- An inline script in `<head>` decides before first paint whether to play it (`html[data-intro="play"]`), so return visits and inner pages never flash it.
-- Skip button, `Esc` to skip, 45s safety release, auto-release if the component fails to mount.
-- `prefers-reduced-motion`: intro is not played.
-- Mobile (<768px): media stacks above text instead of split-screen.
-- Replay for review: open `/?intro`.
-- Videos: real `<video>` elements (muted, playsInline, posters, loading state, error fallback). If the browser refuses autoplay, the film pauses and shows **Explore the farm**. A clip is used automatically once its MP4 exists in `public/videos/`.
-
-The homepage "How we grow" section is a pinned, scroll-scrubbed split-screen video story (media panel glides between halves, footage wipes in, copy swaps sides) on ≥1024px; it becomes a normal stacked sequence on smaller screens and with reduced motion.
+- `src/components/intro/CinematicIntro.tsx`: black → film 1 → wordmark → hero, on the first visit to `/` per browser session. Skip button and `Esc`. Goes to the homepage if the film stalls for 8 s. Not played with `prefers-reduced-motion`. Replay with `/?intro`.
+- Film 2 (`public/videos/b2b-polyhouse-showcase.mp4`) appears on Home and Business as soon as the file is added and the site is rebuilt. Until then Home shows its poster photo.
+- Scroll animation is GSAP only (`shared/Reveal`, `shared/ImageReveal`, `shared/PageHero`, `storytelling/HowWeGrow`). Reveals play once, nothing is pinned, and phones get simple fades. Framer Motion is used only for the mobile menu and FAQ accordion.
 
 ## Fetching photos & videos (Pexels API)
 
@@ -50,7 +43,7 @@ Stock sites block scripted page access, so assets are pulled through the officia
 
 ## Assets
 
-All imagery is supplied by Hi Greens (small source files were AI-upscaled 4× with ESRGAN) — see `public/ASSETS.md` for the register.
+All imagery is supplied by Hi Greens (small source files were AI-upscaled; see the register) — see `public/ASSETS.md` for the register.
 
 ## Content to confirm with the business before launch
 

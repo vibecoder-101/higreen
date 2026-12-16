@@ -10,7 +10,7 @@ export function Wordmark({ className, tone = "dark" }: { className?: string; ton
       <svg viewBox="0 0 32 32" className="h-[1.35em] w-[1.35em]" aria-hidden="true">
         <path d="M16 29V14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         <path d="M16 16C16 9 11 4.5 4 4.5 4 11.5 8.5 16 16 16Z" fill="currentColor" opacity="0.9" />
-        <path d="M16 20c0-6 4.4-10 10.5-10 0 6-4.5 10-10.5 10Z" fill="#4F8A3C" />
+        <path d="M16 20c0-6 4.4-10 10.5-10 0 6-4.5 10-10.5 10Z" fill="#A9B58A" />
       </svg>
       <span className="font-serif text-[1.35em] tracking-[0.08em]">HI GREENS</span>
     </span>

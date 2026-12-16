@@ -35,13 +35,13 @@ const hydroFaqs = faqs.filter((f) => ["what-is-hydroponics", "pesticide-free", "
 export default function WhyHydroponicsPage() {
   return (
     <>
-      <PageHero eyebrow="Why hydroponics" title="A better way to grow." intro="Hydroponics, explained simply — and why we chose it for our farm." image={images.greenhouseRows} />
+      <PageHero eyebrow="Why hydroponics" title="A better way to grow." intro="Hydroponics, explained simply — and why we chose it for our farm." image={images.greenhouseRows} aspect="md:aspect-[3/1]" />
 
       {/* 1. What is hydroponics */}
       <section className="section-y bg-cream">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-20">
-          <SectionHeading eyebrow="01 · What is hydroponics?" title="Growing plants without soil." className="lg:col-span-5" />
-          <Reveal stagger={0.1} className="space-y-6 text-lg leading-relaxed text-charcoal/85 lg:col-span-7">
+          <SectionHeading eyebrow="What is hydroponics?" title="Growing plants without soil." className="lg:col-span-5" />
+          <Reveal stagger={0.1} className="space-y-6 text-lg leading-relaxed text-ink/85 lg:col-span-7">
             <p>
               Hydroponics is a method of growing plants where the roots receive water and dissolved nutrients directly, instead of drawing them from soil. The plant is held in place by a support — a channel, net pot or inert growing medium.
             </p>
@@ -55,7 +55,7 @@ export default function WhyHydroponicsPage() {
       {/* 2 & 3. How it works / how plants receive water and nutrients */}
       <section className="section-y bg-ivory">
         <div className="container-x">
-          <SectionHeading eyebrow="02 · How hydroponics works" title="How plants receive water and nutrients." intro="Explore the main parts of a recirculating system — select each step to see where it sits." className="mb-14" />
+          <SectionHeading eyebrow="How hydroponics works" title="How plants receive water and nutrients." intro="Explore the main parts of a recirculating system — select each step to see where it sits." className="mb-14" />
           <HydroDiagram />
         </div>
       </section>
@@ -63,9 +63,9 @@ export default function WhyHydroponicsPage() {
       {/* 4. Controlled growing environments */}
       <section className="section-y bg-forest text-ivory">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <ImageReveal src={images.seedlings.src} alt={images.seedlings.alt} label="Illustrative" position="object-[55%_60%]" className="aspect-[4/3] rounded-[1.75rem]" />
+          <ImageReveal src={images.seedlings.src} alt={images.seedlings.alt} label="Illustrative" position="object-[55%_60%]" className="aspect-[16/10] rounded-md" />
           <Reveal stagger={0.1}>
-            <p className="eyebrow mb-5 text-sage">03 · Controlled growing environments</p>
+            <p className="eyebrow mb-5 text-sage">Controlled growing environments</p>
             <h2 className="h-section">Shelter, light and attention.</h2>
             <p className="lede mt-7 text-ivory/75">
               Hydroponic crops are often grown under cover, such as in a polyhouse. A covered environment helps protect plants from heavy rain and pests, and makes it easier to manage conditions as plants grow.
@@ -84,11 +84,11 @@ export default function WhyHydroponicsPage() {
       {/* 5. Benefits */}
       <section className="section-y bg-cream">
         <div className="container-x">
-          <SectionHeading eyebrow="04 · Benefits of hydroponic growing" title="Why it works for fresh greens." className="mb-14" />
-          <Reveal stagger={0.1} as="ul" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading eyebrow="Benefits of hydroponic growing" title="Why it works for fresh greens." className="mb-14" />
+          <Reveal stagger={0.1} as="ul" className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="rounded-[1.5rem] bg-white p-7">
-                <Icon className="h-7 w-7 text-leaf" strokeWidth={1.4} aria-hidden="true" />
+              <li key={title} className="border-t border-earth pt-6">
+                <Icon className="h-7 w-7 text-earth" strokeWidth={1.4} aria-hidden="true" />
                 <h3 className="mt-7 font-serif text-2xl leading-snug text-forest">{title}</h3>
                 <p className="mt-3 leading-relaxed text-muted">{body}</p>
               </li>
@@ -100,9 +100,9 @@ export default function WhyHydroponicsPage() {
       {/* 6. Comparison */}
       <section className="section-y bg-ivory">
         <div className="container-x">
-          <SectionHeading eyebrow="05 · Hydroponics and soil growing" title="Two ways to grow, side by side." intro="Both methods can produce good food. Here is how they differ." className="mb-12" />
+          <SectionHeading eyebrow="Hydroponics and soil growing" title="Two ways to grow, side by side." intro="Both methods can produce good food. Here is how they differ." className="mb-12" />
           <Reveal>
-            <div className="overflow-hidden rounded-[1.5rem] border border-line bg-white">
+            <div className="overflow-hidden rounded-md border border-line bg-white">
               <table className="w-full text-left">
                 <caption className="sr-only">Comparison of hydroponic and conventional soil growing</caption>
                 <thead className="bg-forest text-ivory">
@@ -116,7 +116,7 @@ export default function WhyHydroponicsPage() {
                   {comparison.map((row) => (
                     <tr key={row.aspect} className="border-t border-line align-top">
                       <th scope="row" className="hidden p-5 font-serif text-xl font-normal text-forest md:table-cell">{row.aspect}</th>
-                      <td className="p-5 text-charcoal/85"><span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-leaf md:hidden">{row.aspect}</span>{row.hydro}</td>
+                      <td className="p-5 text-ink/85"><span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-earth md:hidden">{row.aspect}</span>{row.hydro}</td>
                       <td className="p-5 text-muted"><span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted md:hidden">&nbsp;</span>{row.soil}</td>
                     </tr>
                   ))}
@@ -130,7 +130,7 @@ export default function WhyHydroponicsPage() {
       {/* 7. Hi Greens approach */}
       <section className="section-y bg-cream">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-20">
-          <SectionHeading eyebrow="06 · The Hi Greens growing approach" title="How we put it into practice." className="lg:col-span-5" />
+          <SectionHeading eyebrow="The Hi Greens growing approach" title="How we put it into practice." className="lg:col-span-5" />
           <Reveal stagger={0.1} className="lg:col-span-7">
             <ol className="space-y-8">
               {[
@@ -140,7 +140,7 @@ export default function WhyHydroponicsPage() {
                 ["Direct from the farm", "You order directly from our team on WhatsApp — no middlemen in the conversation."],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-6 border-b border-line pb-8">
-                  <span className="font-serif text-2xl text-leaf">0{i + 1}</span>
+                  <span className="font-serif text-2xl text-earth">0{i + 1}</span>
                   <div>
                     <h3 className="font-serif text-2xl text-forest">{t}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{b}</p>
@@ -159,7 +159,7 @@ export default function WhyHydroponicsPage() {
       {/* 8. FAQs */}
       <section className="section-y bg-ivory">
         <div className="container-x grid gap-12 lg:grid-cols-12">
-          <SectionHeading eyebrow="07 · FAQs" title="Hydroponics questions." className="lg:col-span-4" />
+          <SectionHeading eyebrow="FAQs" title="Hydroponics questions." className="lg:col-span-4" />
           <div className="lg:col-span-8">
             <Accordion items={hydroFaqs} />
           </div>

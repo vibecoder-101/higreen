@@ -9,7 +9,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "bg-forest text-ivory hover:bg-botanical",
-  light: "bg-ivory text-forest hover:bg-white",
+  light: "bg-cream text-forest hover:bg-white",
   outline: "border border-forest/25 text-forest hover:border-forest hover:bg-forest hover:text-ivory",
   "outline-light": "border border-ivory/35 text-ivory hover:border-ivory hover:bg-ivory hover:text-forest",
   ghost: "px-0 text-forest underline-offset-[6px] hover:underline min-h-0",

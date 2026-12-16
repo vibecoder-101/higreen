@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { introFilm } from "@/data/videos";
@@ -13,197 +13,173 @@ declare global {
   }
 }
 
-/** Seconds before the film ends at which the wordmark starts to rise. */
-const LOGO_LEAD = 3.2;
+/** Seconds before the end of the film at which the hand-over begins, so it never freezes on a last frame. */
+const HANDOVER_LEAD = 0.9;
+/** If the film has not started, or stalls, for this long, go to the homepage. */
+const STALL_MS = 8000;
 
 /**
- * First-visit cinematic opening for the homepage: the approved
- * seed-to-harvest film, full screen, then a wordmark hand-over.
+ * First-visit opening: black → film 1 → wordmark on forest green → homepage hero.
  *
- * Rendered on the server but hidden by CSS unless the inline head script set
- * html[data-intro="play"] (first visit to "/", reduced motion off), so it
- * never flashes for return visitors.
+ * One GSAP timeline at a time controls every layer. Hidden by CSS unless the
+ * inline head script set html[data-intro="play"], so it never flashes for
+ * return visitors. data-intro="exit" releases the page (scroll, header, hero
+ * copy) while the last layer dissolves.
  */
 export function CinematicIntro() {
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const finished = useRef(false);
-  const logoShown = useRef(false);
-  const [loading, setLoading] = useState(true);
+  const bar = useRef<HTMLDivElement>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
+  const started = useRef(false);
+  const leaving = useRef(false);
+  const stall = useRef(0);
   const [blocked, setBlocked] = useState(false);
-  const [failed, setFailed] = useState(false);
 
-  const finish = useCallback(() => {
-    if (finished.current) return;
-    finished.current = true;
+  const leave = useCallback((mode: "handover" | "skip") => {
+    if (leaving.current || !root.current) return;
+    leaving.current = true;
+    window.clearTimeout(stall.current);
     try {
       sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
     } catch {
-      /* storage unavailable — intro may replay */
+      /* storage unavailable — the intro may play again */
     }
-    const el = root.current;
+    const html = document.documentElement;
+    const q = gsap.utils.selector(root);
+    const release = () => {
+      html.setAttribute("data-intro", "exit");
+      window.scrollTo(0, 0);
+    };
     const done = () => {
       video.current?.pause();
-      document.documentElement.removeAttribute("data-intro");
-      window.scrollTo(0, 0);
+      html.removeAttribute("data-intro");
       ScrollTrigger.refresh();
-      window.dispatchEvent(new Event("hg:intro-complete"));
     };
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
-    // Film gently pushes in and dissolves into the homepage hero.
-    gsap
-      .timeline({ onComplete: done })
-      .to(el.querySelector("[data-film]"), { scale: 1.06, duration: 1.1, ease: "power2.inOut" }, 0)
-      .to(el, { autoAlpha: 0, duration: 1.1, ease: "power2.inOut" }, 0.05);
+
+    tl.current?.kill();
+    const out = gsap.timeline({ onComplete: done });
+    tl.current = out;
+    if (mode === "skip") {
+      out.call(release).to(root.current, { autoAlpha: 0, duration: 0.7, ease: "power2.inOut" }, 0.02);
+      return;
+    }
+    out
+      .to(q("[data-ui]"), { autoAlpha: 0, duration: 0.4 }, 0)
+      .to(q("[data-green]"), { autoAlpha: 1, duration: 0.9, ease: "power2.inOut" }, 0)
+      .fromTo(q("[data-logo]"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" }, 0.55)
+      .fromTo(q("[data-tagline]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 0.95)
+      .set(q("[data-film], [data-black]"), { autoAlpha: 0 }, 1.2)
+      .to(q("[data-logo], [data-tagline]"), { autoAlpha: 0, duration: 0.6, ease: "power2.in" }, 2.3)
+      .call(release, undefined, 2.7)
+      .to(q("[data-green]"), { autoAlpha: 0, duration: 1.1, ease: "power2.inOut" }, 2.72);
   }, []);
 
-  const showLogo = useCallback(() => {
-    if (logoShown.current || !root.current) return;
-    logoShown.current = true;
-    const q = gsap.utils.selector(root);
-    gsap
-      .timeline()
-      .to(q("[data-shade]"), { autoAlpha: 1, duration: 1.4, ease: "power2.inOut" }, 0)
-      .to(q("[data-caption]"), { autoAlpha: 0, y: -10, duration: 0.6 }, 0)
-      .fromTo(q("[data-logo]"), { autoAlpha: 0, y: 18, letterSpacing: "0.3em" }, { autoAlpha: 1, y: 0, letterSpacing: "0.12em", duration: 1.6, ease: "power3.out" }, 0.3)
-      .fromTo(q("[data-tagline]"), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 1, ease: "power2.out" }, 0.9);
-  }, []);
-
-  // Video failed entirely: show the poster with the wordmark briefly, then continue.
-  const failedRef = useRef(false);
-  const fail = useCallback(() => {
-    if (failedRef.current) return;
-    failedRef.current = true;
-    setFailed(true);
-    setLoading(false);
-    showLogo();
-    window.setTimeout(finish, 3200);
-  }, [finish, showLogo]);
+  const armStall = useCallback(() => {
+    window.clearTimeout(stall.current);
+    stall.current = window.setTimeout(() => leave("handover"), STALL_MS);
+  }, [leave]);
 
   const play = useCallback(() => {
-    const v = video.current;
-    if (!v) return;
-    v.play()
+    video.current
+      ?.play()
       .then(() => setBlocked(false))
       .catch((err: DOMException) => {
-        if (err?.name === "NotAllowedError") setBlocked(true);
+        // Autoplay refused (e.g. iOS Low Power Mode): offer a play button instead of waiting.
+        if (err?.name !== "NotAllowedError") return;
+        window.clearTimeout(stall.current);
+        setBlocked(true);
       });
   }, []);
 
-  useEffect(() => {
-    window.__hgIntroMounted = true;
-  }, []);
+  const onPlaying = () => {
+    window.clearTimeout(stall.current);
+    if (started.current || leaving.current) return;
+    started.current = true;
+    const q = gsap.utils.selector(root);
+    tl.current = gsap
+      .timeline()
+      .to(q("[data-film]"), { autoAlpha: 1, duration: 1.4, ease: "power1.inOut" }, 0)
+      .fromTo(q("[data-caption]"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out" }, 1.2);
+  };
+
+  const onTime = () => {
+    const v = video.current;
+    if (!v?.duration) return;
+    if (bar.current) bar.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+    if (v.duration - v.currentTime <= HANDOVER_LEAD) leave("handover");
+  };
 
   useGSAP(
     () => {
+      window.__hgIntroMounted = true;
       if (document.documentElement.dataset.intro !== "play") return;
-      const q = gsap.utils.selector(root);
-      root.current?.querySelector<HTMLButtonElement>("[data-skip]")?.focus({ preventScroll: true });
-      gsap.fromTo(q("[data-film]"), { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 1.6, ease: "power2.out" });
-      gsap.fromTo(q("[data-caption]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.2, delay: 1, ease: "power2.out" });
-      play();
-      // <source> errors don't bubble (and React doesn't wire them): listen natively on the last one.
-      const sources = video.current?.querySelectorAll("source");
-      const last = sources?.[sources.length - 1];
+      const v = video.current;
+      const fail = () => leave("handover");
+      const last = v?.querySelector("source:last-of-type");
       last?.addEventListener("error", fail);
-      // The error may already have fired before this listener existed.
-      if (video.current && (video.current.error || video.current.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) fail();
-
-      const onKey = (e: KeyboardEvent) => e.key === "Escape" && finish();
+      armStall();
+      if (v && (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) fail();
+      else if (v && !v.paused && v.readyState > 2) onPlaying();
+      else play();
+      const onKey = (e: KeyboardEvent) => e.key === "Escape" && leave("skip");
       window.addEventListener("keydown", onKey);
-      // Never let the intro trap the page (slow network, stalled stream).
-      const safety = window.setTimeout(finish, 40000);
       return () => {
+        window.clearTimeout(stall.current);
         window.removeEventListener("keydown", onKey);
-        window.clearTimeout(safety);
         last?.removeEventListener("error", fail);
       };
     },
     { scope: root }
   );
 
-  const onTime = () => {
-    const v = video.current;
-    if (!v || !v.duration) return;
-    if (v.currentTime > 0 && !v.paused) setLoading(false);
-    const bar = root.current?.querySelector<HTMLElement>("[data-progress]");
-    if (bar) bar.style.transform = `scaleX(${v.currentTime / v.duration})`;
-    if (v.duration - v.currentTime <= LOGO_LEAD) showLogo();
-  };
-
   return (
-    <div ref={root} className="intro-root fixed inset-0 z-[80] overflow-hidden bg-[#050b06] text-ivory" role="region" aria-label="Hi Greens introduction film">
-      <div data-film className="invisible absolute inset-0">
-        {/* 16:9 film, never stretched: object-fit cover crops to fill any screen. */}
+    <div ref={root} className="intro-root fixed inset-0 z-[80] overflow-hidden text-ivory" role="region" aria-label="Hi Greens introduction film">
+      <div data-black className="absolute inset-0 bg-black" />
+      <div data-film className="invisible absolute inset-0 opacity-0">
         <video
           ref={video}
           className="absolute inset-0 h-full w-full object-cover object-center"
           muted
           playsInline
-          autoPlay
-          preload="auto"
+          preload="none"
           poster={introFilm.poster}
           aria-label={introFilm.alt}
-          onCanPlay={() => setLoading(false)}
-          onPlaying={() => setLoading(false)}
-          onWaiting={() => setLoading(true)}
+          onPlaying={onPlaying}
+          onWaiting={armStall}
           onTimeUpdate={onTime}
-          onEnded={finish}
-          onError={fail}
+          onEnded={() => leave("handover")}
         >
           <source src={introFilm.mobileSrc} type="video/mp4" media="(max-width: 767px)" />
           <source src={introFilm.src} type="video/mp4" />
         </video>
-        {/* Legibility: soft vignette + bottom fade, film stays clear in the centre. */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.45)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
-        <div data-shade className="invisible absolute inset-0 bg-forest/80" />
       </div>
 
-      {/* Opening caption */}
-      <div data-caption className="invisible absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-10 md:pb-16">
-        <p className="eyebrow text-[#9fd66b]">{site.name} · Rajahmundry</p>
-        <p className="mt-3 max-w-xl font-serif text-[clamp(1.6rem,3.6vw,3rem)] leading-[1.08]">From a single seed to fresh greens.</p>
+      <div data-green className="invisible absolute inset-0 flex flex-col items-center justify-center bg-forest px-6 text-center opacity-0">
+        <p data-logo className="font-serif text-[clamp(3rem,10vw,8rem)] leading-none tracking-[0.06em]">{site.wordmark}</p>
+        <p data-tagline className="mt-5 text-[clamp(1rem,1.6vw,1.3rem)] text-sage">{site.tagline}</p>
       </div>
 
-      {/* Closing wordmark */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-        <p data-logo className="invisible font-serif text-[clamp(3rem,11vw,9rem)] leading-none tracking-[0.12em] text-ivory">
-          {site.wordmark}
+      <div data-ui>
+        <p data-caption className="invisible absolute bottom-12 left-5 right-5 max-w-xl font-serif text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.1] opacity-0 sm:left-8 md:bottom-14 lg:left-14">
+          From a single seed to fresh greens.
         </p>
-        <p data-tagline className="invisible mt-6 text-[clamp(1rem,2vw,1.4rem)] tracking-[0.06em] text-sage">{site.tagline}</p>
-      </div>
-
-      {/* Loading state (poster is already visible underneath) */}
-      {loading && !blocked && !failed && (
-        <div className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full bg-black/35 px-4 py-2 text-xs font-medium tracking-[0.18em] text-ivory/85 backdrop-blur-sm" role="status">
-          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-ivory/30 border-t-ivory" aria-hidden="true" />
-          LOADING
-        </div>
-      )}
-
-      {/* Autoplay refused by the browser: visitor starts the film */}
-      {blocked && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
-          <button type="button" onClick={play} className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-ivory px-7 text-base font-semibold text-forest shadow-xl transition-colors hover:bg-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-ivory transition-transform group-hover:scale-105">
-              <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden="true" />
-            </span>
-            Explore the farm
+        {blocked && (
+          <button type="button" onClick={play} className="absolute left-1/2 top-1/2 inline-flex min-h-14 -translate-x-1/2 -translate-y-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-cream px-7 font-semibold text-forest">
+            <Play className="h-5 w-5" fill="currentColor" aria-hidden="true" /> Play the film
           </button>
+        )}
+        <button
+          type="button"
+          data-skip
+          onClick={() => leave("skip")}
+          className="absolute right-5 top-5 inline-flex min-h-11 items-center rounded-full border border-ivory/50 bg-black/40 px-5 text-sm font-medium transition-colors hover:border-cream hover:bg-cream hover:text-forest sm:right-8 lg:right-14"
+        >
+          Skip intro
+        </button>
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-ivory/15" aria-hidden="true">
+          <div ref={bar} className="h-full origin-left scale-x-0 bg-cream" />
         </div>
-      )}
-
-      <button
-        type="button"
-        data-skip
-        onClick={finish}
-        className="absolute right-4 top-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-ivory/30 bg-black/25 px-5 text-sm font-medium text-ivory backdrop-blur-sm transition-colors hover:bg-ivory hover:text-forest sm:right-8 sm:top-7"
-      >
-        Skip intro
-      </button>
-      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-ivory/10" aria-hidden="true">
-        <div data-progress className="h-full origin-left scale-x-0 bg-[#9fd66b] transition-transform duration-200 ease-linear" />
       </div>
     </div>
   );

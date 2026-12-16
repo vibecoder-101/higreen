@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ArrowRight, CalendarDays, Coffee, FileText, FlaskConical, Handshake, Headphones, Hotel, Leaf, Package, Phone, Settings, ShoppingBasket, Sprout, Store, Tag, Users, Utensils, Warehouse } from "lucide-react";
+import { ArrowRight, CalendarDays, Coffee, FileText, FlaskConical, Handshake, Headphones, Hotel, Leaf, Package, Phone, Settings, ShoppingBasket, Store, Tag, Users, Utensils, Warehouse } from "lucide-react";
 import { images } from "@/data/images";
 import { site } from "@/config/site";
 import { wa } from "@/lib/whatsapp";
+import { PageHero } from "@/components/shared/PageHero";
+import { BusinessFilm } from "@/components/business/BusinessFilm";
+import { hasBusinessFilm } from "@/lib/media";
 import { Reveal } from "@/components/shared/Reveal";
 import { ImageReveal } from "@/components/shared/ImageReveal";
 import { Button } from "@/components/shared/Button";
@@ -17,12 +19,12 @@ export const metadata: Metadata = {
 };
 
 const audiences = [
-  { icon: Utensils, label: "Restaurants" },
-  { icon: Hotel, label: "Hotels" },
-  { icon: Coffee, label: "Cafés" },
-  { icon: Store, label: "Retail Stores" },
-  { icon: ShoppingBasket, label: "Vegetable Retailers" },
-  { icon: Warehouse, label: "Food Businesses" },
+  { icon: Utensils, label: "Restaurants", body: "Leafy greens and herbs for daily prep, garnishes and salads." },
+  { icon: Hotel, label: "Hotels", body: "Produce for busy kitchens, buffets and banquets, planned with your team." },
+  { icon: Coffee, label: "Cafés", body: "Lettuce, basil and salad greens for sandwiches, bowls and plates." },
+  { icon: Store, label: "Retail Stores", body: "Fresh local greens for your produce shelves." },
+  { icon: ShoppingBasket, label: "Vegetable Retailers", body: "Leafy varieties and exotic vegetables to widen your daily range." },
+  { icon: Warehouse, label: "Food Businesses", body: "Ingredients for caterers, cloud kitchens and food producers." },
 ];
 
 const b2bPoints = [
@@ -41,31 +43,13 @@ const franchiseSupport = [
   { icon: Headphones, title: "Ongoing operational guidance", body: "Continued guidance as your farm grows." },
 ];
 
-const accent = "text-[#9fd66b]";
-
 export default function BusinessFranchisePage() {
   return (
     <>
-      {/* Hero — copy left over a forest wash, greenhouse photo clear on the right */}
-      <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden bg-forest text-ivory md:min-h-[88svh]">
-        <div className="slow-zoom absolute inset-0 -z-10 md:left-[30%]">
-          <Image src={images.businessHero.src} alt={images.businessHero.alt} fill priority sizes="(min-width: 768px) 70vw, 100vw" quality={85} className="object-cover object-[60%_45%]" />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/75 to-forest/20 md:bg-gradient-to-r md:from-forest md:from-30% md:via-forest/70 md:via-45% md:to-transparent md:to-75%" />
-        <div className="container-x w-full pb-14 pt-36 md:pb-20 md:pt-32">
-          <p className={`eyebrow rise-in ${accent}`}>Business partnerships</p>
-          <h1 className="rise-in mt-6 max-w-[40rem] font-serif text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[1.02] tracking-[-0.02em] [animation-delay:120ms]">
-            Let&rsquo;s Grow Something Together.
-          </h1>
-          <p className="lede rise-in mt-7 max-w-[34rem] text-ivory/90 [animation-delay:240ms]">
-            Fresh produce partnerships for local businesses, and franchise opportunities for entrepreneurs interested in hydroponic farming.
-          </p>
-          <div className="rise-in mt-9 grid gap-3 sm:flex sm:flex-wrap sm:gap-4 [animation-delay:360ms]">
-            <Button href="#b2b" variant="light" icon={<Store className="h-4 w-4" />}>B2B Supply</Button>
-            <Button href="#franchise" variant="outline-light" icon={<Sprout className="h-4 w-4" />}>Franchise Opportunities</Button>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="Business partnerships" title="Let&rsquo;s Grow Something Together." intro="Fresh produce partnerships for local businesses, and franchise opportunities for entrepreneurs interested in hydroponic farming." image={images.businessHero} aspect="md:aspect-[2.3/1]">
+        <Button href="#b2b" variant="light">B2B Supply</Button>
+        <Button href="#franchise" variant="outline-light">Franchise Opportunities</Button>
+      </PageHero>
 
       {/* A. B2B supply */}
       <section id="b2b" className="section-y scroll-mt-16 bg-cream">
@@ -73,30 +57,40 @@ export default function BusinessFranchisePage() {
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <Reveal stagger={0.08}>
-                <p className="eyebrow text-leaf">B2B supply</p>
+                <p className="eyebrow text-earth">B2B supply</p>
                 <h2 className="h-section mt-5 max-w-[34rem] text-forest">Fresh Produce for Businesses That Care About Quality.</h2>
               </Reveal>
-              <Reveal stagger={0.05} as="ul" className="mt-10 flex flex-wrap gap-3">
-                {audiences.map(({ icon: Icon, label }) => (
-                  <li key={label} className="flex items-center gap-2.5 rounded-full border border-forest/10 bg-white px-4 py-2.5 text-sm font-medium text-forest shadow-[0_6px_18px_-14px_rgba(7,62,25,0.5)]">
-                    <Icon className="h-4 w-4 shrink-0 text-leaf" strokeWidth={1.6} aria-hidden="true" /> {label}
-                  </li>
-                ))}
+              <Reveal className="mt-6">
+                <p className="lede max-w-[34rem] text-muted">Tell us what your kitchen, counter or store needs. Our team will talk through produce, quantities and timing with you directly.</p>
               </Reveal>
             </div>
-            <ImageReveal src={images.b2bChef.src} alt={images.b2bChef.alt} label="Illustrative" from="right" position="object-[22%_40%]" className="aspect-[4/3] rounded-[1.75rem] shadow-[0_30px_60px_-35px_rgba(7,62,25,0.55)]" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <ImageReveal src={images.b2bChef.src} alt={images.b2bChef.alt} label="Illustrative" from="right" position="object-[22%_40%]" className="aspect-[4/3] rounded-md" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
 
-          <Reveal stagger={0.08} as="ul" className="mt-16 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-forest/10">
+          <Reveal stagger={0.06} as="ul" className="mt-14 grid gap-x-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+            {audiences.map(({ icon: Icon, label, body }) => (
+              <li key={label} className="flex gap-5 border-t border-earth/50 py-7">
+                <Icon className="mt-1 h-6 w-6 shrink-0 text-earth" strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <h3 className="font-serif text-2xl leading-tight text-forest">{label}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{body}</p>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+
+          {hasBusinessFilm() && <BusinessFilm available className="mt-14 aspect-video rounded-md lg:mt-20" />}
+
+          <Reveal stagger={0.08} as="ul" className="mt-16 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
             {b2bPoints.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="flex flex-col items-center px-6 text-center">
-                <Icon className="h-9 w-9 text-leaf" strokeWidth={1.4} aria-hidden="true" />
+              <li key={title} className="flex flex-col">
+                <Icon className="h-9 w-9 text-earth" strokeWidth={1.4} aria-hidden="true" />
                 <h3 className="mt-5 font-sans text-lg font-bold text-forest">{title}</h3>
                 <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">{body}</p>
               </li>
             ))}
           </Reveal>
-          <div className="mt-14 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+          <div className="mt-14 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Button href="#enquiry-b2b"><span className="inline-flex items-center gap-2 whitespace-nowrap">Enquire About B2B Supply <ArrowRight className="h-4 w-4" /></span></Button>
             <Button href={wa.b2b} variant="outline" icon={<WhatsAppIcon />}>WhatsApp Us</Button>
           </div>
@@ -108,7 +102,7 @@ export default function BusinessFranchisePage() {
         <div className="container-x">
           <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-20">
             <Reveal stagger={0.08}>
-              <p className={`eyebrow ${accent}`}>Franchise opportunities</p>
+              <p className="eyebrow text-sage">Franchise opportunities</p>
               <h2 className="h-section mt-5">Build a Greener Business with Hi Greens.</h2>
             </Reveal>
             <Reveal>
@@ -117,11 +111,11 @@ export default function BusinessFranchisePage() {
               </p>
             </Reveal>
           </div>
-          <ImageReveal src={images.franchise.src} alt={images.franchise.alt} label="Illustrative" position="object-[50%_60%]" className="mt-12 aspect-[16/9] rounded-[1.75rem] sm:aspect-[3/1] lg:aspect-[5/1]" sizes="(min-width: 1440px) 1296px, 100vw" />
-          <Reveal stagger={0.08} as="ul" className="mt-12 grid gap-px bg-ivory/12 sm:grid-cols-2 lg:grid-cols-3">
+          <ImageReveal src={images.franchise.src} alt={images.franchise.alt} label="Illustrative" position="object-[50%_60%]" className="mt-12 aspect-[16/9] rounded-md md:aspect-[2.6/1]" sizes="(min-width: 1440px) 1296px, 100vw" />
+          <Reveal stagger={0.08} as="ul" className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {franchiseSupport.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="bg-forest py-7 sm:px-6 lg:px-8">
-                <Icon className={`h-7 w-7 ${accent}`} strokeWidth={1.4} aria-hidden="true" />
+              <li key={title} className="border-t border-sage/50 pt-6">
+                <Icon className="h-7 w-7 text-sage" strokeWidth={1.4} aria-hidden="true" />
                 <h3 className="mt-4 font-sans text-lg font-bold">{title}</h3>
                 <p className="mt-2 max-w-[18rem] text-sm leading-relaxed text-ivory/70">{body}</p>
               </li>
@@ -138,11 +132,10 @@ export default function BusinessFranchisePage() {
       <section id="enquiry" className="relative isolate scroll-mt-16 overflow-hidden bg-ivory pb-24 pt-20 md:pb-32 md:pt-28">
         <span id="enquiry-b2b" className="block scroll-mt-24" aria-hidden="true" />
         <span id="enquiry-franchise" className="block scroll-mt-24" aria-hidden="true" />
-        <Image src={images.enquiryLettuce.src} alt="" aria-hidden width={510} height={324} className="pointer-events-none absolute bottom-0 left-0 -z-10 hidden w-[14rem] lg:block xl:w-[17rem]" />
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal stagger={0.08}>
-              <p className="eyebrow text-leaf">Business enquiry</p>
+              <p className="eyebrow text-earth">Business enquiry</p>
               <h2 className="h-section mt-5 text-forest">Tell us what you need.</h2>
               <p className="lede mt-6 max-w-md text-muted">Complete the form and we&rsquo;ll open WhatsApp with your enquiry ready to send to our team.</p>
             </Reveal>
@@ -155,7 +148,7 @@ export default function BusinessFranchisePage() {
               <p className="mt-2 text-sm text-muted">{site.hours.days}, {site.hours.time}</p>
             </Reveal>
           </div>
-          <div className="rounded-[1.75rem] border border-forest/10 bg-[#eef1e2] p-6 shadow-[0_30px_60px_-40px_rgba(7,62,25,0.45)] sm:p-10 lg:col-span-7">
+          <div className="rounded-md border border-forest/10 bg-cream p-6 sm:p-10 lg:col-span-7">
             <BusinessEnquiryForm />
           </div>
         </div>

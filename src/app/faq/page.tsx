@@ -24,13 +24,13 @@ export default function FaqPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <PageHero eyebrow="FAQ" title="Frequently asked questions." intro="Everything you need to know about our produce, ordering and partnerships." image={images.greensCloseup} />
+      <PageHero eyebrow="FAQ" title="Frequently asked questions." intro="Everything you need to know about our produce, ordering and partnerships." image={images.greensCloseup} aspect="md:aspect-[2.6/1]" />
       <section className="section-y bg-cream">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="rounded-[1.75rem] bg-forest p-8 text-ivory lg:sticky lg:top-32">
+            <div className="rounded-md bg-forest p-8 text-ivory lg:sticky lg:top-32">
               <h2 className="font-serif text-3xl leading-tight">Still have a question?</h2>
-              <p className="mt-4 leading-relaxed text-ivory/70">Our team is available {site.hours.days.toLowerCase()}, {site.hours.time}.</p>
+              <p className="mt-4 leading-relaxed text-ivory/70">Our team is available {site.hours.days}, {site.hours.time}.</p>
               <div className="mt-8 grid gap-3">
                 <Button href={wa.general} variant="light" icon={<WhatsAppIcon />}>Ask on WhatsApp</Button>
                 <Button href={site.phone.href} variant="outline-light">Call {site.phone.display}</Button>

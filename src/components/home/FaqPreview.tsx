@@ -9,7 +9,7 @@ export function FaqPreview() {
     <section className="section-y bg-ivory">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <Reveal stagger={0.1} className="lg:col-span-4">
-          <p className="eyebrow mb-5 text-leaf">FAQ</p>
+          <p className="eyebrow mb-5 text-earth">FAQ</p>
           <h2 className="h-section text-forest">Questions, answered.</h2>
           <div className="mt-8">
             <Button href="/faq" variant="outline">View All FAQs</Button>
