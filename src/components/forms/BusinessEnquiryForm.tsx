@@ -60,14 +60,14 @@ export function BusinessEnquiryForm({ defaultType }: { defaultType?: Inquiry }) 
       </Field>
       <fieldset aria-describedby={errors.inquiryType ? "be-inquiryType-error" : undefined}>
         <legend className="mb-2 text-sm font-medium text-forest">
-          Inquiry type<span className="text-leaf" aria-hidden="true"> *</span>
+          Inquiry type<span className="text-earth" aria-hidden="true"> *</span>
         </legend>
         <div className="grid grid-cols-2 gap-3">
           {(["B2B Supply", "Franchise"] as const).map((t) => (
             <label
               key={t}
               className={cn(
-                "flex min-h-13 cursor-pointer items-center justify-center rounded-2xl border px-4 py-3.5 text-center font-medium transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-leaf/25",
+                "flex min-h-13 cursor-pointer items-center justify-center rounded-md border px-4 py-3.5 text-center font-medium transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-earth/25",
                 type === t ? "border-forest bg-forest text-ivory" : "border-forest/15 bg-white text-forest hover:border-forest/50",
                 errors.inquiryType && "border-red-700/60"
               )}
@@ -91,7 +91,7 @@ export function BusinessEnquiryForm({ defaultType }: { defaultType?: Inquiry }) 
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
       </div>
-      <p aria-live="polite" className={cn("rounded-2xl bg-leaf/10 px-5 py-4 text-sm text-botanical", !opened && "sr-only")}>
+      <p aria-live="polite" className={cn("rounded-md bg-sage/25 px-5 py-4 text-sm text-botanical", !opened && "sr-only")}>
         {opened ? "WhatsApp has been opened with your enquiry. Please review it and tap send to deliver it to Hi Greens." : ""}
       </p>
     </form>

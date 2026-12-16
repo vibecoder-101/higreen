@@ -16,7 +16,7 @@ export function SectionHeading({ eyebrow, title, intro, align = "left", tone = "
   const light = tone === "light";
   return (
     <Reveal stagger={0.1} className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <p className={cn("eyebrow mb-5", light ? "text-sage" : "text-leaf")}>{eyebrow}</p>}
+      {eyebrow && <p className={cn("eyebrow mb-5", light ? "text-sage" : "text-earth")}>{eyebrow}</p>}
       <H className={cn("h-section", light ? "text-ivory" : "text-forest")}>{title}</H>
       {intro && <p className={cn("lede mt-6", light ? "text-ivory/75" : "text-muted")}>{intro}</p>}
     </Reveal>

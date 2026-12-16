@@ -26,7 +26,7 @@ const steps = [
 export default function HowToOrderPage() {
   return (
     <>
-      <PageHero eyebrow="How to order" title="Fresh greens, one message away." intro="No app, no checkout. Just a direct conversation with our team on WhatsApp." image={images.orderHero}>
+      <PageHero eyebrow="How to order" title="Fresh greens, one message away." intro="No app, no checkout. Just a direct conversation with our team on WhatsApp." image={images.orderHero} aspect="md:aspect-[2.6/1]">
         <Button href={wa.order} variant="light" icon={<WhatsAppIcon />}>Order on WhatsApp</Button>
         <Button href={site.phone.href} variant="outline-light" icon={<Phone className="h-[1em] w-[1em]" strokeWidth={1.6} />}>{site.phone.display}</Button>
       </PageHero>
@@ -63,7 +63,7 @@ export default function HowToOrderPage() {
       {/* Subscription + delivery */}
       <section className="section-y bg-ivory">
         <div className="container-x grid gap-5 lg:grid-cols-2">
-          <Reveal className="flex flex-col rounded-[1.75rem] bg-forest p-8 text-ivory sm:p-12">
+          <Reveal className="flex flex-col rounded-md bg-forest p-8 text-ivory sm:p-12">
             <CalendarClock className="h-9 w-9 text-sage" strokeWidth={1.3} aria-hidden="true" />
             <h2 className="mt-8 font-serif text-[clamp(2rem,3.4vw,3rem)] leading-tight">One-time orders &amp; subscriptions.</h2>
             <p className="mt-5 flex-1 leading-relaxed text-ivory/75">
@@ -73,8 +73,8 @@ export default function HowToOrderPage() {
               <Button href={wa.subscription} variant="light" icon={<WhatsAppIcon />}>Enquire About Subscriptions</Button>
             </div>
           </Reveal>
-          <Reveal className="flex flex-col rounded-[1.75rem] bg-white p-8 sm:p-12">
-            <Truck className="h-9 w-9 text-leaf" strokeWidth={1.3} aria-hidden="true" />
+          <Reveal className="flex flex-col rounded-md bg-white p-8 sm:p-12">
+            <Truck className="h-9 w-9 text-earth" strokeWidth={1.3} aria-hidden="true" />
             <h2 className="mt-8 font-serif text-[clamp(2rem,3.4vw,3rem)] leading-tight text-forest">Delivery information.</h2>
             <p className="mt-5 leading-relaxed text-muted">
               Delivery areas, timings and any delivery charges are confirmed with you when you place your order. Please contact our team on WhatsApp to confirm the latest details.

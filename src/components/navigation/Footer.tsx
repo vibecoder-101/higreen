@@ -9,8 +9,8 @@ import { WhatsAppIcon, InstagramIcon } from "@/components/shared/BrandIcons";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-forest text-ivory">
-      <div className="container-x pb-28 pt-20 md:pb-12 md:pt-24">
+    <footer className="bg-botanical text-ivory">
+      <div className="container-x pb-28 pt-20 md:pb-28 md:pt-24">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" aria-label="Hi Greens — home" className="text-lg">
@@ -61,7 +61,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-ivory/10 pt-8 text-sm text-ivory/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-ivory/10 pt-8 text-sm text-ivory/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Hi Greens. All rights reserved.</p>
           <p>Hydroponic farm · Rajahmundry, Andhra Pradesh</p>
         </div>

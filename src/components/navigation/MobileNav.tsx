@@ -80,13 +80,13 @@ export function MobileNav({ open, onClose, pathname }: Props) {
                       className={cn("flex min-h-14 items-center justify-between gap-4 py-3 font-serif text-[1.65rem] leading-tight", active ? "text-ivory" : "text-ivory/75")}
                     >
                       {item.label}
-                      {active && <span className="h-2 w-2 shrink-0 rounded-full bg-leaf" aria-hidden="true" />}
+                      {active && <span className="h-2 w-2 shrink-0 rounded-full bg-sage" aria-hidden="true" />}
                     </Link>
                     {item.children && (
                       <ul className="-mt-1 grid grid-cols-2 gap-2 pb-4">
                         {item.children.map((c) => (
                           <li key={c.href}>
-                            <Link href={c.href} onClick={onClose} className="flex min-h-12 items-center rounded-xl bg-ivory/[0.06] px-4 text-[0.95rem] text-ivory/85">
+                            <Link href={c.href} onClick={onClose} className="flex min-h-12 items-center rounded-md bg-ivory/[0.06] px-4 text-[0.95rem] text-ivory/85">
                               {c.label}
                             </Link>
                           </li>
@@ -99,7 +99,7 @@ export function MobileNav({ open, onClose, pathname }: Props) {
             </ul>
           </nav>
           <div className="container-x grid shrink-0 gap-3 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
-            <a href={wa.order} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ivory px-6 font-semibold text-forest">
+            <a href={wa.order} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-cream px-6 font-semibold text-forest">
               <WhatsAppIcon className="text-xl" /> Order on WhatsApp
             </a>
             <div className="grid grid-cols-2 gap-3">
@@ -110,7 +110,7 @@ export function MobileNav({ open, onClose, pathname }: Props) {
                 <InstagramIcon className="text-base" /> Instagram
               </a>
             </div>
-            <p className="pt-2 text-center text-xs text-ivory/50">{site.hours.days} · {site.hours.time}</p>
+            <p className="pt-2 text-center text-xs text-ivory/75">{site.hours.days} · {site.hours.time}</p>
           </div>
         </motion.div>
       )}

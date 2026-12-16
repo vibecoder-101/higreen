@@ -18,9 +18,8 @@ function isActive(pathname: string, href: string) {
 }
 
 /**
- * Forest-green header, constant 80px height.
- * At the top of a page it is translucent forest with a blur; on scroll it
- * turns solid forest green with a hairline border and shadow.
+ * Constant 80px header. Transparent over the hero; a solid forest-green
+ * layer fades in once the page is scrolled or the mobile menu is open.
  */
 export function Header() {
   const pathname = usePathname();
@@ -46,14 +45,12 @@ export function Header() {
     <>
       <header
         className={cn(
-          "site-header fixed inset-x-0 top-0 z-50 h-20 bg-no-repeat text-ivory transition-[background-color,border-color,box-shadow] duration-500 ease-[var(--ease-premium)]",
-          solid
-            ? "border-b border-ivory/10 bg-forest shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)]"
-            : "border-b border-transparent bg-forest/80 backdrop-blur-md"
+          "site-header fixed inset-x-0 top-0 z-50 h-20 border-b text-ivory transition-[background-color,border-color] duration-500 ease-[var(--ease-premium)]",
+          solid ? "border-ivory/15 bg-forest" : "border-transparent bg-forest/0"
         )}
       >
         <div className="container-x flex h-full items-center justify-between gap-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" aria-label="Hi Greens — home" className="relative z-10 shrink-0 text-[0.92rem] sm:text-base">
+          <Link href="/" aria-label="Hi Greens — home" className="relative z-10 flex shrink-0 items-center text-[0.95rem] sm:text-[1.05rem]">
             <Wordmark tone="light" />
           </Link>
 
@@ -72,7 +69,7 @@ export function Header() {
               href={wa.order}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-11 items-center gap-2 rounded-full bg-ivory px-5 text-[0.88rem] font-semibold text-forest transition-colors hover:bg-white sm:inline-flex"
+              className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full bg-cream px-5 text-[0.9rem] font-semibold text-forest transition-colors hover:bg-white sm:inline-flex"
             >
               <WhatsAppIcon className="text-lg" />
               <span>Order on WhatsApp</span>
@@ -107,9 +104,9 @@ function NavLink({ href, label, active }: { href: string; label: string; active:
       aria-current={active ? "page" : undefined}
       className={cn(
         "relative inline-flex h-10 items-center whitespace-nowrap px-3.5 text-[0.9rem] font-medium tracking-[0.01em] transition-colors",
-        active ? "text-ivory" : "text-ivory/70 hover:text-ivory",
+        active ? "text-ivory" : "text-ivory/85 hover:text-ivory",
         "after:absolute after:bottom-1 after:left-3.5 after:right-3.5 after:h-[2px] after:origin-left after:rounded-full after:transition-transform after:duration-500 after:ease-[var(--ease-premium)]",
-        active ? "after:scale-x-100 after:bg-leaf" : "after:scale-x-0 after:bg-sage hover:after:scale-x-100"
+        active ? "after:scale-x-100 after:bg-cream" : "after:scale-x-0 after:bg-sage hover:after:scale-x-100"
       )}
     >
       {label}
@@ -147,9 +144,9 @@ function BusinessMenu({ item, pathname }: { item: Extract<NavItem, { children: u
         onClick={() => setOpen((v) => !v)}
         className={cn(
           "relative inline-flex h-10 items-center gap-1 whitespace-nowrap px-3.5 text-[0.9rem] font-medium transition-colors",
-          active || open ? "text-ivory" : "text-ivory/70 hover:text-ivory",
+          active || open ? "text-ivory" : "text-ivory/85 hover:text-ivory",
           "after:absolute after:bottom-1 after:left-3.5 after:right-7 after:h-[2px] after:rounded-full after:transition-transform after:duration-500",
-          active ? "after:scale-x-100 after:bg-leaf" : "after:scale-x-0"
+          active ? "after:scale-x-100 after:bg-cream" : "after:scale-x-0"
         )}
       >
         {item.label}
@@ -161,10 +158,10 @@ function BusinessMenu({ item, pathname }: { item: Extract<NavItem, { children: u
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         )}
       >
-        <ul className="overflow-hidden rounded-2xl border border-line bg-ivory p-2 text-charcoal shadow-[0_24px_60px_-24px_rgba(7,62,25,0.45)]">
+        <ul className="overflow-hidden rounded-md border border-line bg-ivory p-2 text-ink">
           {item.children.map((c) => (
             <li key={c.href}>
-              <Link href={c.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 transition-colors hover:bg-cream">
+              <Link href={c.href} onClick={() => setOpen(false)} className="block rounded-md px-4 py-3 transition-colors hover:bg-cream">
                 <span className="block font-serif text-lg text-forest">{c.label}</span>
                 <span className="mt-0.5 block text-[0.82rem] leading-snug text-muted">{c.description}</span>
               </Link>

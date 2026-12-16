@@ -22,7 +22,7 @@ export function StickyWhatsApp() {
       {/* Mobile bar */}
       <div
         className={cn(
-          "fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ivory/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-500 ease-[var(--ease-premium)] md:hidden",
+          "fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ivory px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-transform duration-500 ease-[var(--ease-premium)] md:hidden",
           visible ? "translate-y-0" : "translate-y-full"
         )}
       >
@@ -42,7 +42,7 @@ export function StickyWhatsApp() {
         rel="noopener noreferrer"
         aria-label="Chat with Hi Greens on WhatsApp"
         className={cn(
-          "fixed bottom-6 right-6 z-40 hidden h-14 items-center gap-2.5 rounded-full bg-forest pl-4 pr-5 text-ivory shadow-[0_12px_40px_-12px_rgba(7,62,25,0.6)] transition-all duration-500 ease-[var(--ease-premium)] hover:bg-botanical md:flex",
+          "fixed bottom-6 right-6 z-40 hidden h-14 items-center gap-2.5 rounded-full bg-forest pl-4 pr-5 text-ivory ring-1 ring-ivory/25 transition-all duration-500 ease-[var(--ease-premium)] hover:bg-botanical md:flex",
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         )}
       >

@@ -15,7 +15,7 @@ export function InstagramGrid() {
       <div className="container-x">
         <div className="mb-12 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal stagger={0.1}>
-            <p className="eyebrow mb-5 text-leaf">Farm updates</p>
+            <p className="eyebrow mb-5 text-earth">Farm updates</p>
             <h2 className="h-section text-forest">Follow the Freshness.</h2>
             <p className="lede mt-5 max-w-lg text-muted">See what&rsquo;s growing at the farm — follow {site.instagram.handle} on Instagram.</p>
           </Reveal>
@@ -23,8 +23,8 @@ export function InstagramGrid() {
         </div>
         <Reveal stagger={0.06} className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {instagramTiles.map((t) => (
-            <a key={t.src} href={site.instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${site.instagram.handle} on Instagram`} className="group relative aspect-square overflow-hidden rounded-2xl bg-sage/30">
-              <Image src={t.src} alt="" fill sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw" quality={70} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110" />
+            <a key={t.src} href={site.instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${site.instagram.handle} on Instagram`} className="group relative aspect-square overflow-hidden rounded-md bg-sage/30">
+              <Image src={t.src} alt="" fill sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw" quality={75} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110" />
               <span className="absolute inset-0 flex items-center justify-center bg-forest/0 text-3xl text-ivory opacity-0 transition-all duration-500 group-hover:bg-forest/45 group-hover:opacity-100">
                 <InstagramIcon />
               </span>

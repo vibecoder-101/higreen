@@ -19,33 +19,33 @@ export function HydroDiagram() {
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12">
-      <figure className="rounded-[1.75rem] bg-white p-5 sm:p-8 lg:col-span-7">
+      <figure className="rounded-md bg-white p-5 sm:p-8 lg:col-span-7">
         <svg viewBox="0 0 640 420" className="h-auto w-full" role="img" aria-labelledby="hydro-title hydro-desc">
           <title id="hydro-title">How a recirculating hydroponic system works</title>
           <desc id="hydro-desc">A reservoir of nutrient solution is pumped up to a sloped growing channel. Plants in the channel take up water and nutrients through their roots, and the remaining solution flows back to the reservoir.</desc>
           <defs>
             <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#a9d3c4" />
-              <stop offset="1" stopColor="#6fa89a" />
+              <stop offset="0" stopColor="#A9B58A" />
+              <stop offset="1" stopColor="#A9B58A" />
             </linearGradient>
           </defs>
 
           {/* Channel */}
           <g opacity={hl("channel")} className="transition-opacity duration-500">
-            <path d="M90 150 L560 182 L560 204 L90 172 Z" fill="#e7e5d2" stroke="#14532D" strokeWidth="2" />
+            <path d="M90 150 L560 182 L560 204 L90 172 Z" fill="#FAF9F0" stroke="#073E19" strokeWidth="2" />
             <path d="M92 166 L558 198" stroke="url(#water)" strokeWidth="6" strokeLinecap="round" />
-            {[140, 230, 320, 410, 500].map((x, i) => {
+            {[140, 230, 320, 410, 500].map((x) => {
               const y = 150 + ((x - 90) / 470) * 32;
               return (
                 <g key={x} transform={`translate(${x} ${y})`}>
                   {/* roots */}
-                  <path d="M0 18 q-6 14 -2 30 M0 18 q4 16 8 26 M0 18 q-12 10 -14 22" stroke="#c9b88f" strokeWidth="1.6" fill="none" />
+                  <path d="M0 18 q-6 14 -2 30 M0 18 q4 16 8 26 M0 18 q-12 10 -14 22" stroke="#6D4D2D" strokeWidth="1.6" fill="none" />
                   {/* net pot */}
-                  <rect x="-10" y="-2" width="20" height="18" rx="3" fill="#20251F" opacity="0.85" />
+                  <rect x="-10" y="-2" width="20" height="18" rx="3" fill="#063D1B" opacity="0.85" />
                   {/* leaves */}
-                  <path d="M0 -2 C-26 -10 -30 -40 -6 -52 C0 -30 2 -16 0 -2Z" fill={i % 2 ? "#4F8A3C" : "#14532D"} />
-                  <path d="M0 -2 C26 -10 30 -42 6 -54 C0 -32 -2 -16 0 -2Z" fill={i % 2 ? "#14532D" : "#4F8A3C"} />
-                  <path d="M0 -2 C-8 -20 -4 -50 2 -62 C10 -46 8 -18 0 -2Z" fill="#A8B99A" />
+                  <path d="M0 -2 C-26 -10 -30 -40 -6 -52 C0 -30 2 -16 0 -2Z" fill="#073E19" />
+                  <path d="M0 -2 C26 -10 30 -42 6 -54 C0 -32 -2 -16 0 -2Z" fill="#063D1B" />
+                  <path d="M0 -2 C-8 -20 -4 -50 2 -62 C10 -46 8 -18 0 -2Z" fill="#A9B58A" />
                 </g>
               );
             })}
@@ -53,29 +53,29 @@ export function HydroDiagram() {
 
           {/* Supply pipe */}
           <g opacity={hl("pump")} className="transition-opacity duration-500">
-            <path d="M120 330 L60 330 L60 160 L92 160" fill="none" stroke="#14532D" strokeWidth="8" strokeLinejoin="round" />
-            <path className="hydro-flow" d="M120 330 L60 330 L60 160 L92 160" fill="none" stroke="#a9d3c4" strokeWidth="3" strokeDasharray="8 10" />
-            <circle cx="130" cy="330" r="18" fill="#20251F" />
+            <path d="M120 330 L60 330 L60 160 L92 160" fill="none" stroke="#073E19" strokeWidth="8" strokeLinejoin="round" />
+            <path className="hydro-flow" d="M120 330 L60 330 L60 160 L92 160" fill="none" stroke="#A9B58A" strokeWidth="3" strokeDasharray="8 10" />
+            <circle cx="130" cy="330" r="18" fill="#063D1B" />
             <path d="M122 330 h16 M130 322 v16" stroke="#F4F2DD" strokeWidth="2.5" />
           </g>
 
           {/* Return pipe */}
           <g opacity={hl("return")} className="transition-opacity duration-500">
-            <path d="M560 194 L590 194 L590 300 L520 300" fill="none" stroke="#14532D" strokeWidth="8" strokeLinejoin="round" />
-            <path className="hydro-flow" d="M560 194 L590 194 L590 300 L520 300" fill="none" stroke="#a9d3c4" strokeWidth="3" strokeDasharray="8 10" />
+            <path d="M560 194 L590 194 L590 300 L520 300" fill="none" stroke="#073E19" strokeWidth="8" strokeLinejoin="round" />
+            <path className="hydro-flow" d="M560 194 L590 194 L590 300 L520 300" fill="none" stroke="#A9B58A" strokeWidth="3" strokeDasharray="8 10" />
           </g>
 
           {/* Reservoir */}
           <g opacity={hl("reservoir")} className="transition-opacity duration-500">
-            <rect x="150" y="280" width="370" height="110" rx="14" fill="#F4F2DD" stroke="#14532D" strokeWidth="2" />
+            <rect x="150" y="280" width="370" height="110" rx="14" fill="#F4F2DD" stroke="#073E19" strokeWidth="2" />
             <rect x="152" y="310" width="366" height="78" rx="12" fill="url(#water)" opacity="0.75" />
             {[200, 260, 330, 400, 460].map((x, i) => (
-              <circle key={x} cx={x} cy={340 + (i % 2) * 18} r={4 + (i % 3)} fill="#4F8A3C" opacity="0.7" />
+              <circle key={x} cx={x} cy={340 + (i % 2) * 18} r={4 + (i % 3)} fill="#A9B58A" opacity="0.7" />
             ))}
           </g>
 
           {/* Labels */}
-          <g fontFamily="var(--font-dm-sans), sans-serif" fontSize="13" fill="#20251F" fontWeight="600">
+          <g fontFamily="var(--font-dm-sans), sans-serif" fontSize="13" fill="#063D1B" fontWeight="600">
             <text x="335" y="372" textAnchor="middle" opacity={hl("reservoir")}>Nutrient reservoir</text>
             <text x="20" y="250" opacity={hl("pump")} transform="rotate(-90 32 250)">Supply</text>
             <text x="250" y="88" opacity={hl("channel")}>Growing channel</text>
@@ -95,7 +95,7 @@ export function HydroDiagram() {
               onFocus={() => setActive(p.id)}
               aria-pressed={active === p.id}
               className={cn(
-                "flex w-full gap-5 rounded-2xl p-5 text-left transition-colors",
+                "flex w-full gap-5 rounded-md p-5 text-left transition-colors",
                 active === p.id ? "bg-forest text-ivory" : "hover:bg-white"
               )}
             >
