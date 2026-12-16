@@ -49,7 +49,7 @@ export default function BusinessFranchisePage() {
       {/* Hero — copy left over a forest wash, greenhouse photo clear on the right */}
       <section className="relative isolate flex min-h-[78svh] items-center overflow-hidden bg-forest text-ivory md:min-h-[88svh]">
         <div className="slow-zoom absolute inset-0 -z-10 md:left-[30%]">
-          <Image src={images.businessHero.src} alt={images.businessHero.alt} fill priority sizes="(min-width: 768px) 70vw, 100vw" quality={85} className="object-cover object-[70%_50%]" />
+          <Image src={images.businessHero.src} alt={images.businessHero.alt} fill priority sizes="(min-width: 768px) 70vw, 100vw" quality={85} className="object-cover object-[60%_45%]" />
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/75 to-forest/20 md:bg-gradient-to-r md:from-forest md:from-30% md:via-forest/70 md:via-45% md:to-transparent md:to-75%" />
         <div className="container-x w-full pb-14 pt-36 md:pb-20 md:pt-32">
@@ -84,7 +84,7 @@ export default function BusinessFranchisePage() {
                 ))}
               </Reveal>
             </div>
-            <ImageReveal src={images.b2bChef.src} alt={images.b2bChef.alt} label="Illustrative" from="right" className="aspect-[4/3] rounded-[1.75rem] shadow-[0_30px_60px_-35px_rgba(7,62,25,0.55)]" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <ImageReveal src={images.b2bChef.src} alt={images.b2bChef.alt} label="Illustrative" from="right" position="object-[22%_40%]" className="aspect-[4/3] rounded-[1.75rem] shadow-[0_30px_60px_-35px_rgba(7,62,25,0.55)]" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
 
           <Reveal stagger={0.08} as="ul" className="mt-16 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-forest/10">
@@ -117,7 +117,7 @@ export default function BusinessFranchisePage() {
               </p>
             </Reveal>
           </div>
-          <ImageReveal src={images.franchise.src} alt={images.franchise.alt} label="Illustrative" className="mt-12 aspect-[16/9] rounded-[1.75rem] md:aspect-[16/5]" sizes="100vw" />
+          <ImageReveal src={images.franchise.src} alt={images.franchise.alt} label="Illustrative" position="object-[50%_60%]" className="mt-12 aspect-[16/9] rounded-[1.75rem] sm:aspect-[3/1] lg:aspect-[5/1]" sizes="(min-width: 1440px) 1296px, 100vw" />
           <Reveal stagger={0.08} as="ul" className="mt-12 grid gap-px bg-ivory/12 sm:grid-cols-2 lg:grid-cols-3">
             {franchiseSupport.map(({ icon: Icon, title, body }) => (
               <li key={title} className="bg-forest py-7 sm:px-6 lg:px-8">

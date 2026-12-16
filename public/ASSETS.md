@@ -59,3 +59,15 @@ Not used from the ZIP (higher-resolution supplied versions kept): hero, 8 produc
 - videos/intro-seed-to-harvest.mp4 — owner-approved opening film, byte-for-byte copy (H.264 High, 1280×720, 24 fps, 19 s, 9.3 MB, faststart).
 - videos/intro-seed-to-harvest-mobile.mp4 — same footage re-encoded for phones (CRF 25, no audio, 3.1 MB); served at ≤767 px via <source media>.
 - video-posters/intro-seed-to-harvest-poster.jpg — first frame of the film.
+
+## Supplied images — round 3 (5-image ZIP)
+
+Supplied by the owner; AI-upscaled (ESRGAN) from the small originals, filenames kept exactly as supplied.
+
+| File | Used in |
+| --- | --- |
+| farm/01_polyhouse_leafy_greens.jpg | Business & Franchise hero |
+| farm/02_leafy_greens_water_system.jpg | About — "Soil-free. Pesticide-free. Carefully managed." |
+| farm/03_hydroponic_seedlings.jpg | Our Farming — "Shelter, light and attention." |
+| farm/04_chef_fresh_greens.jpg | Business — B2B Supply |
+| farm/05_wide_polyhouse_franchise.jpg | Business — Franchise section banner |

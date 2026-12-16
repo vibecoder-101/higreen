@@ -63,7 +63,7 @@ export default function WhyHydroponicsPage() {
       {/* 4. Controlled growing environments */}
       <section className="section-y bg-forest text-ivory">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <ImageReveal src={images.seedlings.src} alt={images.seedlings.alt} label="Illustrative" className="aspect-[4/3] rounded-[1.75rem]" />
+          <ImageReveal src={images.seedlings.src} alt={images.seedlings.alt} label="Illustrative" position="object-[55%_60%]" className="aspect-[4/3] rounded-[1.75rem]" />
           <Reveal stagger={0.1}>
             <p className="eyebrow mb-5 text-sage">03 · Controlled growing environments</p>
             <h2 className="h-section">Shelter, light and attention.</h2>

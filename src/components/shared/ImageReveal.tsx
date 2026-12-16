@@ -16,10 +16,12 @@ interface Props {
   /** Clip direction of the reveal. */
   from?: "bottom" | "left" | "right";
   parallax?: boolean;
+  /** Tailwind object-position class for the best crop, e.g. "object-[30%_50%]". */
+  position?: string;
 }
 
 /** Image with a clip-path reveal and gentle scroll parallax. */
-export function ImageReveal({ src, alt, className, sizes = "(min-width: 1024px) 50vw, 100vw", priority, label, from = "bottom", parallax = true }: Props) {
+export function ImageReveal({ src, alt, className, sizes = "(min-width: 1024px) 50vw, 100vw", priority, label, from = "bottom", parallax = true, position = "object-center" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -43,7 +45,7 @@ export function ImageReveal({ src, alt, className, sizes = "(min-width: 1024px) 
   );
   return (
     <div ref={ref} className={cn("relative overflow-hidden bg-sage/40", className)}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={80} className="object-cover" />
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={80} className={cn("object-cover", position)} />
       {label && (
         <span className="absolute bottom-3 left-3 rounded-full bg-charcoal/55 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ivory backdrop-blur-sm">
           {label}
