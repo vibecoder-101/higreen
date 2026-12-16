@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { videos, type VideoClip } from "@/data/videos";
 import { images } from "@/data/images";
@@ -60,7 +61,10 @@ const splitScenes: SplitScene[] = [
  * Rendered on the server but hidden by CSS unless the inline head script set
  * html[data-intro="play"], so it never flashes for return visitors.
  */
-export function CinematicIntro() {
+export type VideoAvailability = Partial<Record<VideoClip["id"], boolean>>;
+
+export function CinematicIntro({ available = {} }: { available?: VideoAvailability }) {
+  const [blocked, setBlocked] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -89,6 +93,14 @@ export function CinematicIntro() {
     }
   }, []);
 
+  const resume = useCallback(() => {
+    setBlocked(false);
+    Object.values(videoRefs.current).forEach((v) => {
+      if (v && v.closest("[data-layer]") && getComputedStyle(v.closest("[data-layer]")!).visibility !== "hidden") v.play().catch(() => undefined);
+    });
+    tlRef.current?.resume();
+  }, []);
+
   const skip = useCallback(() => {
     tlRef.current?.kill();
     finish();
@@ -102,9 +114,17 @@ export function CinematicIntro() {
     () => {
       if (document.documentElement.dataset.intro !== "play") return;
       const q = gsap.utils.selector(root);
+      // Autoplay where the browser allows; if it is refused, pause the
+      // sequence and hand control to the visitor ("Explore the farm").
       const play = (id: string) => {
         const v = videoRefs.current[id];
-        if (v) v.play().catch(() => undefined);
+        if (!v) return;
+        v.play().catch((err: DOMException) => {
+          if (err?.name === "NotAllowedError") {
+            tlRef.current?.pause();
+            setBlocked(true);
+          }
+        });
       };
       const pause = (id: string) => videoRefs.current[id]?.pause();
 
@@ -229,22 +249,22 @@ export function CinematicIntro() {
     <div ref={root} className="intro-root fixed inset-0 z-[80] overflow-hidden bg-[#050b06] text-ivory" role="region" aria-label="Hi Greens introduction">
       {/* Full-screen layers */}
       <div data-layer="sunrise" className="invisible absolute inset-0">
-        <SceneMedia clip={videos.sunrise} priority ref={(v) => { videoRefs.current.sunrise = v; }} />
+        <SceneMedia clip={videos.sunrise} available={!!available.sunrise} preload="auto" priority ref={(v) => { videoRefs.current.sunrise = v; }} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/60" />
       </div>
       <div data-layer="seed" className="invisible absolute inset-0">
-        <SceneMedia clip={videos.seed} priority ref={(v) => { videoRefs.current.seed = v; }} />
+        <SceneMedia clip={videos.seed} available={!!available.seed} preload="auto" priority ref={(v) => { videoRefs.current.seed = v; }} />
         <div className="absolute inset-0 bg-black/30" />
       </div>
       {splitScenes.slice(1).map((s) => (
         <div key={s.id} data-layer={s.id} className="invisible absolute inset-0">
-          <SceneMedia clip={s.clip} ref={(v) => { videoRefs.current[s.id] = v; }} />
+          <SceneMedia clip={s.clip} available={!!available[s.clip.id]} ref={(v) => { videoRefs.current[s.id] = v; }} />
           <div className="absolute inset-0 bg-black/15" />
         </div>
       ))}
       <div data-layer="farm" className="invisible absolute inset-0">
         <div className="absolute inset-0" data-media-inner>
-          <Image src={images.heroGreenhouse.src} alt="" fill sizes="100vw" quality={80} className="object-cover" />
+          <Image src={images.hero.src} alt="" fill sizes="100vw" quality={80} className="object-cover" />
         </div>
         <div className="absolute inset-0 bg-forest/70" />
       </div>
@@ -289,6 +309,18 @@ export function CinematicIntro() {
         </div>
         <p data-tagline className="invisible mt-6 text-[clamp(1rem,2vw,1.4rem)] tracking-[0.06em] text-sage">{site.tagline}</p>
       </div>
+
+      {/* Autoplay refused by the browser: visitor starts the film */}
+      {blocked && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
+          <button type="button" onClick={resume} className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-ivory px-7 text-base font-semibold text-forest shadow-xl transition-colors hover:bg-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-ivory transition-transform group-hover:scale-105">
+              <Play className="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden="true" />
+            </span>
+            Explore the farm
+          </button>
+        </div>
+      )}
 
       {/* Controls */}
       <button

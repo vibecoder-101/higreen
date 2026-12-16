@@ -10,7 +10,7 @@ Drop the final clips here with these exact names:
 | harvesting.mp4 | Scene 6 — harvesting |
 | packing.mp4 | Scene 7 — packing |
 
-Then set `available: true` for each clip in `src/data/videos.ts`. Until then the poster in
+The site detects each file at build time (`src/lib/media.ts`). Until a file exists, the poster in
 `public/images/video-posters/` is shown, so the site never renders a broken video.
 
 Target: MP4 (H.264), 1920×1080, 24/30 fps, no audio track, ideally ≤ 6 MB each.

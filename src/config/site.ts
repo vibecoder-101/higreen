@@ -53,6 +53,25 @@ export const site = {
   mapEmbedUrl: null as string | null,
 } as const;
 
+/** Primary header navigation. */
+export const mainNav = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Our Farming", href: "/why-hydroponics" },
+  { label: "Our Produce", href: "/what-we-grow" },
+  { label: "How to Order", href: "/how-to-order" },
+  {
+    label: "Business",
+    href: "/business-franchise",
+    children: [
+      { label: "B2B Supply", href: "/business-franchise#b2b", description: "Fresh produce for restaurants, hotels & retail" },
+      { label: "Franchise", href: "/business-franchise#franchise", description: "Build a hydroponic farm with Hi Greens" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+/** Every route — used by the footer and sitemap. */
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },

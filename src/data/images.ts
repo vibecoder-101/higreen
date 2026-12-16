@@ -1,26 +1,28 @@
 /**
- * Central image registry. Every editorial image used on the site is listed
- * here with its alt text. Replace files at the same paths with licensed
- * photography — see public/ASSETS.md for the sourcing brief per image.
+ * Central image registry. Every editorial image on the site is referenced
+ * from here, with its alt text. To replace an image, overwrite the file at
+ * the same path (or run `npm run fetch:assets` — see README). Sources and
+ * licences are recorded in public/ASSETS.md.
  */
 export const images = {
-  heroGreenhouse: { src: "/images/farm/hero-greenhouse.jpg", alt: "Rows of leafy greens growing in a sunlit hydroponic greenhouse" },
-  produceHero: { src: "/images/farm/produce-hero.jpg", alt: "Leafy greens growing along hydroponic channels" },
-  farmStory: { src: "/images/farm/story-rajahmundry.jpg", alt: "Morning light over farmland with polyhouses on the horizon" },
-  finalCta: { src: "/images/farm/final-cta.jpg", alt: "Hydroponic growing channels glowing in warm evening light" },
+  /** Supplied hero asset — drop the generated greenhouse image at this exact path. */
+  hero: { src: "/images/farm/hero-hydroponic-greenhouse.png", alt: "Rows of leafy greens growing in a sunlit hydroponic greenhouse" },
+  farmWide: { src: "/images/farm/farm-wide-view.jpg", alt: "Wide view over farmland and polyhouses at dawn" },
+  channels: { src: "/images/farm/hydroponic-growing-channels.jpg", alt: "Leafy greens growing along hydroponic channels" },
+  greensCloseup: { src: "/images/farm/leafy-greens-closeup.jpg", alt: "Close-up of fresh leafy greens" },
+  harvesting: { src: "/images/farm/farm-harvesting.jpg", alt: "Freshly harvested greens with roots" },
+  packing: { src: "/images/farm/vegetable-packing.jpg", alt: "Fresh greens packed in crates" },
+  seedlings: { src: "/images/farm/seedling-trays.jpg", alt: "Seedlings growing in trays" },
+  sunrise: { src: "/images/farm/farm-sunrise.jpg", alt: "Morning light over farmland" },
+  produceHero: { src: "/images/farm/produce-hero.jpg", alt: "Leafy greens growing in rows" },
+  finalCta: { src: "/images/farm/final-cta.jpg", alt: "Hydroponic growing channels in warm evening light" },
   pathwayHome: { src: "/images/farm/pathway-home.jpg", alt: "A bowl of fresh greens on a kitchen table" },
-  pathwayBusiness: { src: "/images/farm/pathway-business.jpg", alt: "Crates of fresh produce ready for business supply" },
-  aboutHero: { src: "/images/farm/about-hero.jpg", alt: "Dawn over fields and polyhouses near Rajahmundry" },
   aboutApproach: { src: "/images/farm/about-approach.jpg", alt: "Looking down a row of hydroponic growing channels" },
-  aboutCommunity: { src: "/images/farm/about-community.jpg", alt: "Freshly packed greens in wooden crates" },
-  hydroHero: { src: "/images/farm/hydroponics-hero.jpg", alt: "A lettuce plant lifted from water showing its roots" },
-  hydroEnvironment: { src: "/images/farm/hydro-environment.jpg", alt: "Inside a controlled hydroponic growing environment" },
   orderHero: { src: "/images/farm/order-hero.jpg", alt: "Fresh greens served in a bowl" },
-  businessHero: { src: "/images/farm/business-hero.jpg", alt: "Crates of hydroponic greens arranged for supply" },
-  franchise: { src: "/images/farm/franchise.jpg", alt: "Polyhouses across open farmland" },
-  faqHero: { src: "/images/farm/faq-hero.jpg", alt: "Young greens growing under soft light" },
   contactHero: { src: "/images/farm/contact-hero.jpg", alt: "Evening light over the farm" },
-  processGrow: { src: "/images/process/grow.jpg", alt: "Seedlings growing in a germination tray" },
+  pathwayBusiness: { src: "/images/business/pathway-business.jpg", alt: "Crates of fresh produce ready for business supply" },
+  businessHero: { src: "/images/business/business-hero.jpg", alt: "Crates of greens arranged for supply" },
+  franchise: { src: "/images/business/franchise.jpg", alt: "Polyhouses across open farmland" },
   processHarvest: { src: "/images/process/harvest.jpg", alt: "A freshly harvested plant with roots" },
   processDeliver: { src: "/images/process/deliver.jpg", alt: "Packed crates of greens ready for delivery" },
 } as const;

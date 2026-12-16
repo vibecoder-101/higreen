@@ -1,11 +1,10 @@
 /**
  * Central video configuration for the cinematic intro.
  *
- * To add final footage:
- *   1. Drop the MP4 into public/videos/ using the filename below.
- *   2. Set `available: true` for that clip.
- * Nothing else needs to change. Until then the poster image is shown,
- * so the site never renders a broken or empty video.
+ * To add footage, drop the MP4 into public/videos/ using the filename
+ * below (or run `npm run fetch:assets`). Availability is detected at build
+ * time (src/lib/media.ts) — nothing else needs to change. Until a file
+ * exists, its poster image is shown, never a broken or empty video.
  *
  * Recommended: MP4 (H.264), 1920×1080, 24/30 fps, muted, ≤ 6 MB per clip.
  */
@@ -16,8 +15,6 @@ export interface VideoClip {
   mobileSrc?: string;
   poster: string;
   alt: string;
-  /** Flip to true once the file exists in public/videos/. */
-  available: boolean;
   /** Shown on footage that is illustrative rather than the Hi Greens farm. */
   label?: string;
 }
@@ -28,7 +25,6 @@ export const videos: Record<VideoClip["id"], VideoClip> = {
     src: "/videos/intro-sunrise.mp4",
     poster: "/images/video-posters/sunrise-poster.jpg",
     alt: "Sunrise over green agricultural fields",
-    available: false,
     label: "Illustrative",
   },
   seed: {
@@ -36,7 +32,6 @@ export const videos: Record<VideoClip["id"], VideoClip> = {
     src: "/videos/seed-growth.mp4",
     poster: "/images/video-posters/seed-poster.jpg",
     alt: "A seed germinating into a small green seedling",
-    available: false,
     label: "Illustrative",
   },
   polyhouse: {
@@ -44,7 +39,6 @@ export const videos: Record<VideoClip["id"], VideoClip> = {
     src: "/videos/polyhouse.mp4",
     poster: "/images/video-posters/polyhouse-poster.jpg",
     alt: "Rows of leafy greens growing in a hydroponic polyhouse",
-    available: false,
     label: "Our approach",
   },
   harvesting: {
@@ -52,7 +46,6 @@ export const videos: Record<VideoClip["id"], VideoClip> = {
     src: "/videos/harvesting.mp4",
     poster: "/images/video-posters/harvesting-poster.jpg",
     alt: "Fresh leafy greens being harvested with roots intact",
-    available: false,
     label: "Our approach",
   },
   packing: {
@@ -60,7 +53,6 @@ export const videos: Record<VideoClip["id"], VideoClip> = {
     src: "/videos/packing.mp4",
     poster: "/images/video-posters/packing-poster.jpg",
     alt: "Fresh greens packed in crates",
-    available: false,
     label: "Our approach",
   },
 };

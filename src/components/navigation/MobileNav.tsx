@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Phone, X } from "lucide-react";
-import { nav, site } from "@/config/site";
+import { Phone } from "lucide-react";
+import { mainNav, site } from "@/config/site";
 import { wa } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
-import { Wordmark } from "@/components/shared/Wordmark";
 import { WhatsAppIcon, InstagramIcon } from "@/components/shared/BrandIcons";
 
 interface Props {
@@ -16,28 +15,34 @@ interface Props {
   pathname: string;
 }
 
+interface MenuItem {
+  label: string;
+  href: string;
+  children?: ReadonlyArray<{ label: string; href: string }>;
+}
+
+const items: MenuItem[] = [...mainNav.map((i) => ({ ...i }) as MenuItem), { label: "FAQ", href: "/faq" }];
+
+/** Slide-down panel beneath the header; the logo and close button stay visible above it. */
 export function MobileNav({ open, onClose, pathname }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "Tab" && panelRef.current) {
-        const f = panelRef.current.querySelectorAll<HTMLElement>("a, button");
-        const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
     };
     window.addEventListener("keydown", onKey);
-    panelRef.current?.querySelector<HTMLElement>("button")?.focus();
+    const onResize = () => window.innerWidth >= 1280 && onClose();
+    window.addEventListener("resize", onResize);
     return () => {
-      document.body.style.overflow = prev;
+      html.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
     };
   }, [open, onClose]);
 
@@ -50,45 +55,51 @@ export function MobileNav({ open, onClose, pathname }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-forest text-ivory xl:hidden"
+          className="fixed inset-x-0 bottom-0 top-20 z-[45] flex flex-col overflow-y-auto overscroll-contain bg-forest text-ivory xl:hidden"
           initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
           animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
           exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="container-x flex h-[4.5rem] shrink-0 items-center justify-between">
-            <Link href="/" onClick={onClose} className="text-[0.95rem]" aria-label="Hi Greens — home">
-              <Wordmark tone="light" />
-            </Link>
-            <button type="button" onClick={onClose} aria-label="Close menu" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25">
-              <X className="h-5 w-5" strokeWidth={1.6} />
-            </button>
-          </div>
-          <nav aria-label="Mobile" className="container-x flex-1 pt-6">
+          <nav aria-label="Mobile" className="container-x flex-1 pt-4">
             <ul>
-              {nav.map((item, i) => (
-                <motion.li
-                  key={item.href}
-                  initial={reduce ? false : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reduce ? 0 : 0.15 + i * 0.04, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="border-b border-ivory/10"
-                >
-                  <Link
-                    href={item.href}
-                    onClick={onClose}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={cn("flex items-center justify-between py-4 font-serif text-[1.9rem] leading-tight", pathname === item.href ? "text-ivory" : "text-ivory/70")}
+              {items.map((item, i) => {
+                const active = item.href === "/" ? pathname === "/" : pathname === item.href;
+                return (
+                  <motion.li
+                    key={item.href}
+                    initial={reduce ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: reduce ? 0 : 0.12 + i * 0.035, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="border-b border-ivory/10"
                   >
-                    {item.label}
-                    {pathname === item.href && <span className="h-2 w-2 rounded-full bg-leaf" aria-hidden="true" />}
-                  </Link>
-                </motion.li>
-              ))}
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={active ? "page" : undefined}
+                      className={cn("flex min-h-14 items-center justify-between gap-4 py-3 font-serif text-[1.65rem] leading-tight", active ? "text-ivory" : "text-ivory/75")}
+                    >
+                      {item.label}
+                      {active && <span className="h-2 w-2 shrink-0 rounded-full bg-leaf" aria-hidden="true" />}
+                    </Link>
+                    {item.children && (
+                      <ul className="-mt-1 grid grid-cols-2 gap-2 pb-4">
+                        {item.children.map((c) => (
+                          <li key={c.href}>
+                            <Link href={c.href} onClick={onClose} className="flex min-h-12 items-center rounded-xl bg-ivory/[0.06] px-4 text-[0.95rem] text-ivory/85">
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </motion.li>
+                );
+              })}
             </ul>
           </nav>
-          <div className="container-x grid shrink-0 gap-3 pb-8 pt-8">
-            <a href={wa.order} target="_blank" rel="noopener noreferrer" className="flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-ivory px-6 py-3.5 font-medium text-forest">
+          <div className="container-x grid shrink-0 gap-3 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
+            <a href={wa.order} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-ivory px-6 font-semibold text-forest">
               <WhatsAppIcon className="text-xl" /> Order on WhatsApp
             </a>
             <div className="grid grid-cols-2 gap-3">
@@ -99,6 +110,7 @@ export function MobileNav({ open, onClose, pathname }: Props) {
                 <InstagramIcon className="text-base" /> Instagram
               </a>
             </div>
+            <p className="pt-2 text-center text-xs text-ivory/50">{site.hours.days} · {site.hours.time}</p>
           </div>
         </motion.div>
       )}

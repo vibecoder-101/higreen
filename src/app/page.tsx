@@ -13,19 +13,23 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { ProductCatalogue } from "@/components/products/ProductCatalogue";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/shared/Button";
+import { ImageBand } from "@/components/home/ImageBand";
+import { getVideoAvailability } from "@/lib/media";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
+  const available = getVideoAvailability();
   return (
     <>
-      <CinematicIntro />
+      <CinematicIntro available={available} />
       <HomeHero />
       <Pathways />
       <HiGreensPromise />
       <FarmStory />
+      <ImageBand />
 
       <section className="section-y bg-ivory">
         <div className="container-x">
@@ -37,7 +41,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HowWeGrow />
+      <HowWeGrow available={available} />
       <OrderSteps />
       <BusinessCta />
       <InstagramGrid />

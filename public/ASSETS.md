@@ -1,35 +1,32 @@
 # Asset register
 
-**Every image currently in `public/images/` is a generated placeholder illustration** (made by
-`scripts/generate-placeholders.mjs`). None is a photograph and none depicts the Hi Greens farm.
-Replace each file with a licensed photograph **at the same path and similar aspect ratio** — no code
-changes are needed. Alt text lives in `src/data/images.ts` and `src/data/products.ts`; update it if the new photo differs.
+Status: **all photos and video posters are still generated placeholder illustrations.** No video files are present yet.
+Stock sites (Pexels/Unsplash/Pixabay/Mixkit) block automated page requests, so assets must come through the official
+Pexels API (`npm run fetch:assets`, needs a free key — see README) or be added by hand at the exact paths below.
+Every file fetched by the script is recorded with its Pexels URL, photographer and licence in `public/ASSETS-SOURCES.json`.
 
-Record source and licence for every replacement in the table below before going live.
+Stock imagery must never be presented as the Hi Greens farm. Video scenes carry "Illustrative" / "Our approach" labels.
 
-| Path | Used on | Ratio | Brief | Source URL | Licence | Checked by / date |
-|---|---|---|---|---|---|---|
-| farm/hero-greenhouse.jpg | Home hero, intro finale | 16:9 wide | Hydroponic greenhouse rows, warm light | | | |
-| farm/produce-hero.jpg | What We Grow hero | 16:9 | Leafy greens in channels | | | |
-| farm/story-rajahmundry.jpg | Home farm story | 5:6 / 16:11 | Farmland/polyhouses at sunrise (ideally the real farm) | | | |
-| farm/final-cta.jpg | Final CTA (all pages) | 16:9 | Greenhouse rows, evening light | | | |
-| farm/pathway-home.jpg | "For Your Home" card | 4:5 portrait | Bowl of greens, kitchen | | | |
-| farm/pathway-business.jpg | "For Your Business" card | 4:5 portrait | Crates of produce, restaurant/store | | | |
-| farm/about-hero.jpg | About hero | 16:9 | Dawn over farm | | | |
-| farm/about-approach.jpg | About — approach | 4:5 | Hydroponic channel row | | | |
-| farm/about-community.jpg | About — local | 4:5 | Packed greens in crates | | | |
-| farm/hydroponics-hero.jpg | Why Hydroponics hero | 16:9 | Plant lifted showing roots | | | |
-| farm/hydro-environment.jpg | Why Hydroponics — environment | 4:5 | Polyhouse interior | | | |
-| farm/order-hero.jpg | How To Order hero | 16:9 | Greens in kitchen | | | |
-| farm/business-hero.jpg | Business hero | 16:9 | Bulk produce crates | | | |
-| farm/franchise.jpg | Franchise band | 21:9 | Polyhouses across land | | | |
-| farm/faq-hero.jpg | FAQ hero | 16:9 | Leaf close-up | | | |
-| farm/contact-hero.jpg | Contact hero | 16:9 | Farm at evening | | | |
-| process/grow.jpg, harvest.jpg, deliver.jpg | Home "How we grow" | 4:5 / 4:3 | Seedlings · harvest · packed crates | | | |
-| products/*.jpg (8) | Product cards | 4:5 portrait | One distinct photo per product | | | |
-| video-posters/*.jpg (5) | Intro scenes | 16:9 | First frame of each final clip | | | |
-| instagram/farm-update-1..6.jpg | Home "Follow the Freshness" | 1:1 | Real photos from @higreenfarms | Hi Greens | Own | |
-| brand/og-image.jpg | Social share card | 1200×630 | Update once official logo is supplied | | | |
+## Supplied by Hi Greens
+| Path | Use |
+|---|---|
+| images/farm/hero-hydroponic-greenhouse.png | Homepage hero + intro finale. Currently a placeholder — drop the supplied generated greenhouse image here (same filename). |
+| images/instagram/farm-update-1..6.jpg | Real @higreenfarms photos (square) |
+| public/logo/ | Official logo (header/footer currently use a text wordmark) |
 
-Logo: `public/logo/` is empty. The header/footer use a temporary text wordmark
-(`src/components/shared/Wordmark.tsx`). Swap in the official logo there — do not redraw it.
+## Farm — images/farm/
+farm-wide-view.jpg · hydroponic-growing-channels.jpg · leafy-greens-closeup.jpg · farm-harvesting.jpg · vegetable-packing.jpg ·
+seedling-trays.jpg · farm-sunrise.jpg · produce-hero.jpg · final-cta.jpg · pathway-home.jpg · about-approach.jpg · order-hero.jpg · contact-hero.jpg
+
+## Business — images/business/
+business-hero.jpg · pathway-business.jpg · franchise.jpg
+
+## Process — images/process/
+harvest.jpg · deliver.jpg
+
+## Products — images/products/ (4:5 portrait, one unique photo each)
+spinach.jpg · green-sorrel.jpg · bok-choy.jpg · italian-basil.jpg · coriander.jpg · lettuce.jpg · red-amaranthus.jpg · purple-cabbage.jpg
+
+## Videos — public/videos/ (MP4 H.264, ≤1920×1080, muted) + posters in images/video-posters/
+intro-sunrise.mp4 · seed-growth.mp4 · polyhouse.mp4 · harvesting.mp4 · packing.mp4
+A clip is used automatically once its file exists (checked at build time); until then its poster is shown.

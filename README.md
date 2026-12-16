@@ -19,7 +19,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain (canonical URLs, sitemap, Op
 | WhatsApp prefilled messages | `src/lib/whatsapp.ts` |
 | Products, categories, availability | `src/data/products.ts` |
 | FAQs | `src/data/faqs.ts` |
-| Intro video paths + `available` flags | `src/data/videos.ts` |
+| Intro video paths (availability auto-detected in `src/lib/media.ts`) | `src/data/videos.ts` |
 | Image paths + alt text | `src/data/images.ts` |
 | Brand colours / fonts | `src/app/globals.css` (`@theme`), `src/app/layout.tsx` |
 | Form validation + WhatsApp message format | `src/lib/validation.ts` |
@@ -35,9 +35,18 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain (canonical URLs, sitemap, Op
 - `prefers-reduced-motion`: intro is not played.
 - Mobile (<768px): media stacks above text instead of split-screen.
 - Replay for review: open `/?intro`.
-- Videos: see `public/videos/README.md`. Posters are shown until each clip is marked `available`.
+- Videos: real `<video>` elements (muted, playsInline, posters, loading state, error fallback). If the browser refuses autoplay, the film pauses and shows **Explore the farm**. A clip is used automatically once its MP4 exists in `public/videos/`.
 
-The homepage "How we grow" section is the scroll-driven storytelling (pinned image, clip-path transitions, scrubbed progress line) on ≥1024px; it becomes a normal stacked sequence on smaller screens and with reduced motion.
+The homepage "How we grow" section is a pinned, scroll-scrubbed split-screen video story (media panel glides between halves, footage wipes in, copy swaps sides) on ≥1024px; it becomes a normal stacked sequence on smaller screens and with reduced motion.
+
+## Fetching photos & videos (Pexels API)
+
+Stock sites block scripted page access, so assets are pulled through the official Pexels API:
+
+1. Create a free API key at https://www.pexels.com/api/
+2. Add it to the Claude cloud environment **higreen** (environment menu → Edit) as an environment variable named `PEXELS_API_KEY`, or locally: `PEXELS_API_KEY=... npm run fetch:assets`
+3. Run `npm run fetch:assets` — it downloads every product, farm, business and process photo plus the five intro videos and their posters to the exact paths the site uses, optimises them, and records source/photographer/licence in `public/ASSETS-SOURCES.json`.
+4. Review each pick on pexels.com; pin a different one by setting `id` in `scripts/fetch-assets.mjs` and re-running with `--only=<path>`.
 
 ## Assets
 

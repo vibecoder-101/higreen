@@ -23,7 +23,7 @@ const pillars = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Hi Greens" title="Rooted in Rajahmundry. Growing for the Future." intro="A hydroponic farm in Katheru, growing fresh greens for the people and kitchens around us." image={images.aboutHero} />
+      <PageHero eyebrow="About Hi Greens" title="Rooted in Rajahmundry. Growing for the Future." intro="A hydroponic farm in Katheru, growing fresh greens for the people and kitchens around us." image={images.farmWide} />
 
       {/* Our story */}
       <section className="section-y bg-cream">
@@ -65,7 +65,7 @@ export default function AboutPage() {
       {/* Local focus */}
       <section className="section-y bg-ivory">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <ImageReveal src={images.aboutCommunity.src} alt={images.aboutCommunity.alt} from="left" className="aspect-[4/5] rounded-[1.75rem]" />
+          <ImageReveal src={images.packing.src} alt={images.packing.alt} from="left" className="aspect-[4/5] rounded-[1.75rem]" />
           <Reveal stagger={0.1}>
             <p className="eyebrow mb-5 flex items-center gap-2 text-leaf"><MapPin className="h-4 w-4" aria-hidden="true" /> Local farming focus</p>
             <h2 className="h-section text-forest">Grown here, for here.</h2>
