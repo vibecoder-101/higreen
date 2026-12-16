@@ -4,8 +4,6 @@ import { images } from "@/data/images";
 import { site } from "@/config/site";
 import { wa } from "@/lib/whatsapp";
 import { PageHero } from "@/components/shared/PageHero";
-import { BusinessFilm } from "@/components/business/BusinessFilm";
-import { hasBusinessFilm } from "@/lib/media";
 import { Reveal } from "@/components/shared/Reveal";
 import { ImageReveal } from "@/components/shared/ImageReveal";
 import { Button } from "@/components/shared/Button";
@@ -46,7 +44,7 @@ const franchiseSupport = [
 export default function BusinessFranchisePage() {
   return (
     <>
-      <PageHero eyebrow="Business partnerships" title="Let&rsquo;s Grow Something Together." intro="Fresh produce partnerships for local businesses, and franchise opportunities for entrepreneurs interested in hydroponic farming." image={images.businessHero} aspect="md:aspect-[2.3/1]">
+      <PageHero eyebrow="Business partnerships" title="Let’s Grow Something Together." intro="Fresh produce partnerships for local businesses, and franchise opportunities for entrepreneurs interested in hydroponic farming." film>
         <Button href="#b2b" variant="light">B2B Supply</Button>
         <Button href="#franchise" variant="outline-light">Franchise Opportunities</Button>
       </PageHero>
@@ -78,8 +76,6 @@ export default function BusinessFranchisePage() {
               </li>
             ))}
           </Reveal>
-
-          {hasBusinessFilm() && <BusinessFilm available className="mt-14 aspect-video rounded-md lg:mt-20" />}
 
           <Reveal stagger={0.08} as="ul" className="mt-16 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
             {b2bPoints.map(({ icon: Icon, title, body }) => (

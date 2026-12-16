@@ -26,7 +26,7 @@ const steps = [
 export default function HowToOrderPage() {
   return (
     <>
-      <PageHero eyebrow="How to order" title="Fresh greens, one message away." intro="No app, no checkout. Just a direct conversation with our team on WhatsApp." image={images.orderHero} aspect="md:aspect-[2.6/1]">
+      <PageHero eyebrow="How to order" title="Fresh greens, one message away." intro="No app, no checkout. Just a direct conversation with our team on WhatsApp." image={images.pathwayHome}>
         <Button href={wa.order} variant="light" icon={<WhatsAppIcon />}>Order on WhatsApp</Button>
         <Button href={site.phone.href} variant="outline-light" icon={<Phone className="h-[1em] w-[1em]" strokeWidth={1.6} />}>{site.phone.display}</Button>
       </PageHero>

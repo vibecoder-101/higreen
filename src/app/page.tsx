@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CinematicIntro } from "@/components/intro/CinematicIntro";
 import { HomeHero } from "@/components/hero/HomeHero";
+import { ProduceMarquee } from "@/components/home/ProduceMarquee";
 import { Pathways } from "@/components/home/Pathways";
 import { HiGreensPromise } from "@/components/home/Promise";
 import { FarmStory } from "@/components/home/FarmStory";
@@ -24,6 +25,7 @@ export default function HomePage() {
     <>
       {hasIntroFilm() && <CinematicIntro />}
       <HomeHero />
+      <ProduceMarquee />
       <Pathways />
       <HiGreensPromise />
       <FarmStory />

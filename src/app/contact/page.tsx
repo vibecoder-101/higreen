@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let’s talk greens." intro="Call, message or visit — our team is here every day of the week." image={images.contactHero} aspect="md:aspect-[2.5/1]" position="object-[50%_60%]">
+      <PageHero eyebrow="Contact" title="Let’s talk greens." intro="Call, message or visit — our team is here every day of the week." image={images.contactHero} position="object-[50%_60%]">
         <Button href={site.phone.href} variant="light" icon={<Phone className="h-[1em] w-[1em]" strokeWidth={1.6} />}>Call Now</Button>
         <Button href={wa.contact} variant="outline-light" icon={<WhatsAppIcon />}>WhatsApp Us</Button>
       </PageHero>

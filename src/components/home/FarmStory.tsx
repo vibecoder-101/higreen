@@ -1,6 +1,7 @@
 import { images } from "@/data/images";
 import { Button } from "@/components/shared/Button";
 import { ImageReveal } from "@/components/shared/ImageReveal";
+import { ScrubText } from "@/components/shared/ScrubText";
 import { Reveal } from "@/components/shared/Reveal";
 
 export function FarmStory() {
@@ -11,9 +12,7 @@ export function FarmStory() {
         <Reveal stagger={0.1} className="lg:col-span-5">
           <p className="eyebrow mb-5 text-earth">Our farm story</p>
           <h2 className="h-section text-forest">Rooted in Rajahmundry. Growing for the Future.</h2>
-          <p className="lede mt-7 text-muted">
-            Hi Greens aims to bring fresh, carefully grown produce closer to our local community. From our farm in Katheru, we grow leafy greens and herbs hydroponically — so families and kitchens across Rajahmundry can enjoy produce grown nearby.
-          </p>
+          <ScrubText className="lede mt-7 text-ink">{"Hi Greens aims to bring fresh, carefully grown produce closer to our local community. From our farm in Katheru, we grow leafy greens and herbs hydroponically — so families and kitchens across Rajahmundry can enjoy produce grown nearby."}</ScrubText>
           <div className="mt-10">
             <Button href="/about" variant="outline">Discover Our Story</Button>
           </div>

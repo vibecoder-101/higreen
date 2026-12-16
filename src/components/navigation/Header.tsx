@@ -91,6 +91,7 @@ export function Header() {
             </button>
           </div>
         </div>
+        <span aria-hidden="true" className="scroll-progress" />
       </header>
       <MobileNav open={open} onClose={() => setOpen(false)} pathname={pathname} />
     </>
