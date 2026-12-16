@@ -41,6 +41,7 @@ export function Pathways() {
               className="group relative isolate flex h-full flex-col overflow-hidden rounded-md bg-forest text-ivory outline-offset-4"
             >
               <div className="relative aspect-[4/3] overflow-hidden lg:aspect-[3/2]">
+              <div className="scroll-settle absolute inset-0">
               <Image
                 src={c.image.src}
                 alt={c.image.alt}
@@ -49,6 +50,7 @@ export function Pathways() {
                 quality={88}
                 className={`object-cover ${c.position} transition-transform duration-1000 ease-[var(--ease-premium)] group-hover:scale-[1.03]`}
               />
+              </div>
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-9">
               <p className="eyebrow mb-4 text-sage">{c.eyebrow}</p>

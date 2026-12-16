@@ -23,7 +23,7 @@ const pillars = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Hi Greens" title="Rooted in Rajahmundry. Growing for the Future." intro="A hydroponic farm in Katheru, growing fresh greens for the people and kitchens around us." image={images.farmWide} aspect="md:aspect-[2.63/1]" />
+      <PageHero eyebrow="About Hi Greens" title="Rooted in Rajahmundry. Growing for the Future." intro="A hydroponic farm in Katheru, growing fresh greens for the people and kitchens around us." film />
 
       {/* Our story */}
       <section className="section-y bg-cream">

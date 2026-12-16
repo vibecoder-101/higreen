@@ -24,7 +24,7 @@ export default function FaqPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <PageHero eyebrow="FAQ" title="Frequently asked questions." intro="Everything you need to know about our produce, ordering and partnerships." image={images.greensCloseup} aspect="md:aspect-[2.6/1]" />
+      <PageHero eyebrow="FAQ" title="Frequently asked questions." intro="Everything you need to know about our produce, ordering and partnerships." image={images.greensCloseup} />
       <section className="section-y bg-cream">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-4">

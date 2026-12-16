@@ -11,12 +11,11 @@ export const introFilm = {
   alt: "A seed germinating and growing into fresh leafy vegetables",
 } as const;
 
-/**
- * Film 2 — business showcase. Detected at build time (src/lib/media.ts): until
- * the file is in public/videos/, the poster photo is shown in its place.
- */
+/** Film 2 — business showcase, also the moving background of the About page. 16:9, 1280×720, 24 fps, 15 s. */
 export const businessFilm = {
   src: "/videos/b2b-polyhouse-showcase.mp4",
-  poster: "/images/business/franchise.jpg",
-  alt: "Long rows of green and red lettuce growing inside a polyhouse",
+  /** Same footage, lighter encode (no audio) for phones. */
+  mobileSrc: "/videos/b2b-polyhouse-showcase-mobile.mp4",
+  poster: "/images/video-posters/b2b-polyhouse-showcase-poster.jpg",
+  alt: "A Hi Greens polyhouse surrounded by green fields in morning light",
 } as const;

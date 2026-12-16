@@ -14,7 +14,7 @@ interface Props {
 
 /**
  * The single text/list reveal used across the site. Plays once.
- * Desktop: headings rise line by line from a mask, everything else slides up.
+ * Desktop: headings rise line by line from a mask, everything else slides up and line icons draw themselves.
  * Phones: a short fade and slide. Without JS or with reduced motion, content
  * is simply visible.
  */
@@ -47,6 +47,11 @@ export function Reveal({ children, as: Tag = "div", className, stagger = 0 }: Pr
                 splits.push(split);
                 tl.set(t, { autoAlpha: 1 }, at).from(split.lines, { yPercent: 115, duration: 1.15, ease: "expo.out", stagger: 0.11, onComplete: () => split.revert() }, at);
               } else {
+                const strokes = Array.from(t.querySelectorAll<SVGGeometryElement>("svg.lucide :is(path,line,circle,rect,polyline,ellipse)"));
+                if (strokes.length) {
+                  strokes.forEach((p) => p.setAttribute("pathLength", "1"));
+                  tl.fromTo(strokes, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut", stagger: 0.08, clearProps: "strokeDasharray,strokeDashoffset" }, at + 0.15);
+                }
                 tl.fromTo(t, { autoAlpha: 0, y: 44 }, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, clearProps: "transform" }, at);
               }
             });

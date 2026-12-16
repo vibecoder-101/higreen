@@ -29,7 +29,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain (canonical URLs, sitemap, Op
 ## Opening film and animation
 
 - `src/components/intro/CinematicIntro.tsx`: black → film 1 → wordmark → hero, on the first visit to `/` per browser session. Skip button and `Esc`. Goes to the homepage if the film stalls for 8 s. Not played with `prefers-reduced-motion`. Replay with `/?intro`.
-- Film 2 (`public/videos/b2b-polyhouse-showcase.mp4`) appears on Home and Business as soon as the file is added and the site is rebuilt. Until then Home shows its poster photo.
+- Film 2 (`public/videos/b2b-polyhouse-showcase.mp4`) is the moving background of About, Business and the Home business section (`shared/FilmLayer`).
 - Scroll animation is GSAP only (`shared/Reveal`, `shared/ImageReveal`, `shared/PageHero`, `storytelling/HowWeGrow`). Reveals play once, nothing is pinned, and phones get simple fades. Framer Motion is used only for the mobile menu and FAQ accordion.
 
 ## Fetching photos & videos (Pexels API)

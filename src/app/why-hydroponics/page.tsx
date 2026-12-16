@@ -35,7 +35,7 @@ const hydroFaqs = faqs.filter((f) => ["what-is-hydroponics", "pesticide-free", "
 export default function WhyHydroponicsPage() {
   return (
     <>
-      <PageHero eyebrow="Why hydroponics" title="A better way to grow." intro="Hydroponics, explained simply — and why we chose it for our farm." image={images.greenhouseRows} aspect="md:aspect-[3/1]" />
+      <PageHero eyebrow="Why hydroponics" title="A better way to grow." intro="Hydroponics, explained simply — and why we chose it for our farm." image={images.farmingHero} />
 
       {/* 1. What is hydroponics */}
       <section className="section-y bg-cream">
