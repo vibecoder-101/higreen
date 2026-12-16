@@ -31,7 +31,6 @@ const only = args.find((a) => a.startsWith("--only="))?.split("=")[1];
 const photos = [
   // farm
   { path: "images/farm/farm-wide-view.jpg", q: "greenhouse farm aerial", o: "landscape", w: 2400 },
-  { path: "images/farm/hydroponic-growing-channels.jpg", q: "hydroponic lettuce rows", o: "landscape", w: 2400 },
   { path: "images/farm/leafy-greens-closeup.jpg", q: "fresh lettuce leaves close up", o: "landscape", w: 2400 },
   { path: "images/farm/farm-harvesting.jpg", q: "harvesting lettuce hands", o: "landscape", w: 2000 },
   { path: "images/farm/vegetable-packing.jpg", q: "fresh vegetables crate", o: "portrait", w: 1800 },
@@ -68,9 +67,9 @@ const photos = [
 const clips = [
   { path: "videos/intro-sunrise.mp4", poster: "images/video-posters/sunrise-poster.jpg", q: "sunrise farm field" },
   { path: "videos/seed-growth.mp4", poster: "images/video-posters/seed-poster.jpg", q: "seed germination timelapse" },
-  { path: "videos/polyhouse.mp4", poster: "images/video-posters/polyhouse-poster.jpg", q: "hydroponic greenhouse" },
-  { path: "videos/harvesting.mp4", poster: "images/video-posters/harvesting-poster.jpg", q: "harvesting lettuce" },
-  { path: "videos/packing.mp4", poster: "images/video-posters/packing-poster.jpg", q: "packing vegetables" },
+  { path: "videos/polyhouse.mp4", poster: null, q: "hydroponic greenhouse" },
+  { path: "videos/harvesting.mp4", poster: null, q: "harvesting lettuce" },
+  { path: "videos/packing.mp4", poster: null, q: "packing vegetables" },
 ];
 
 const ledgerPath = join(pub, "ASSETS-SOURCES.json");
@@ -91,6 +90,10 @@ async function download(url) {
 const SUPPLIED = new Set([
   "images/farm/pathway-home.jpg",
   "images/business/pathway-business.jpg",
+  "images/business/b2b-supply-chef.jpg",
+  "images/business/business-hero.jpg",
+  "images/business/franchise.jpg",
+  ...["farm-sunrise", "seedling-closeup", "hydroponic-channels", "farm-harvesting", "vegetable-packing", "greenhouse-rows", "farm-wide-view", "seedling-trays", "home-basket"].map((n) => `images/farm/${n}.jpg`),
   ...["spinach", "green-sorrel", "bok-choy", "italian-basil", "coriander", "lettuce", "red-amaranthus", "purple-cabbage"].map((n) => `images/products/${n}.jpg`),
 ]);
 const want = (p) => !SUPPLIED.has(p) && (!only || p.includes(only)) && (force || !ledger[p]);
@@ -133,8 +136,10 @@ for (const c of clips) {
     const out = join(pub, c.path);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, buf);
+    if (c.poster) {
     const poster = await download(video.image);
     await sharp(poster).resize({ width: 1920, withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true }).toFile(join(pub, c.poster));
+    }
     ledger[c.path] = { pexelsId: video.id, url: video.url, photographer: video.user?.name, photographerUrl: video.user?.url, width: file.width, height: file.height, sizeMB: +(statSync(out).size / 1e6).toFixed(1), licence: "Pexels License — https://www.pexels.com/license/", fetched: new Date().toISOString().slice(0, 10) };
     console.log("✓", c.path, `${file.width}x${file.height}`, ledger[c.path].sizeMB + "MB", "←", video.url);
   } catch (e) {

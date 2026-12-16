@@ -65,7 +65,7 @@ export default function AboutPage() {
       {/* Local focus */}
       <section className="section-y bg-ivory">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <ImageReveal src={images.packing.src} alt={images.packing.alt} from="left" className="aspect-[4/5] rounded-[1.75rem]" />
+          <ImageReveal src={images.homeBasket.src} alt={images.homeBasket.alt} from="left" className="aspect-[4/3] rounded-[1.75rem]" />
           <Reveal stagger={0.1}>
             <p className="eyebrow mb-5 flex items-center gap-2 text-leaf"><MapPin className="h-4 w-4" aria-hidden="true" /> Local farming focus</p>
             <h2 className="h-section text-forest">Grown here, for here.</h2>

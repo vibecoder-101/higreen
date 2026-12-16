@@ -7,7 +7,7 @@ export function FarmStory() {
   return (
     <section className="section-y overflow-hidden bg-cream">
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
-        <ImageReveal src={images.sunrise.src} alt={images.sunrise.alt} from="left" className="aspect-[4/5] rounded-[1.75rem] sm:aspect-[16/11] lg:col-span-7 lg:aspect-[5/6]" sizes="(min-width: 1024px) 58vw, 100vw" />
+        <ImageReveal src={images.sunrise.src} alt={images.sunrise.alt} from="left" className="aspect-[4/3] rounded-[1.75rem] sm:aspect-[16/10] lg:col-span-7" sizes="(min-width: 1024px) 58vw, 100vw" />
         <Reveal stagger={0.1} className="lg:col-span-5">
           <p className="eyebrow mb-5 text-leaf">Our farm story</p>
           <h2 className="h-section text-forest">Rooted in Rajahmundry. Growing for the Future.</h2>

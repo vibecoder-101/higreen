@@ -20,9 +20,9 @@ export function ImageBand() {
     { scope: ref }
   );
   return (
-    <section ref={ref} className="relative isolate flex min-h-[70svh] items-center overflow-hidden text-ivory md:min-h-[88svh]">
+    <section ref={ref} className="relative isolate flex min-h-[70svh] items-center overflow-hidden text-ivory md:min-h-[64svh]">
       <div data-img className="absolute inset-0 -z-10">
-        <Image src={images.greensCloseup.src} alt={images.greensCloseup.alt} fill sizes="100vw" quality={80} className="object-cover" />
+        <Image src={images.seedlingCloseup.src} alt={images.seedlingCloseup.alt} fill sizes="100vw" quality={85} className="object-cover object-[70%_50%]" />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest/85 via-forest/40 to-transparent" />
       <div className="container-x">

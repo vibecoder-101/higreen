@@ -37,3 +37,15 @@ Licence/origin to be confirmed by the owner; not stock-fetched.
 - images/farm/pathway-home.jpg — leafy greens basket on kitchen counter
 - images/business/pathway-business.jpg — chef with crate of greens
 - images/products/{spinach,green-sorrel,bok-choy,italian-basil,coriander,lettuce,red-amaranthus,purple-cabbage}.jpg — 4:5 crops; white-background shots trimmed and padded
+
+## From the owner's 18-image ZIP (Dec 2026)
+Files are crops of a labelled contact sheet (~250–580 px); filename labels and white gutters were cut off and images upscaled 2×.
+- farm/farm-sunrise.jpg — home farm story
+- farm/seedling-closeup.jpg — home image band
+- farm/hydroponic-channels.jpg, farm/farm-harvesting.jpg, farm/vegetable-packing.jpg — How We Grow steps (video posters)
+- farm/greenhouse-rows.jpg (ZIP "hero-hydroponic-greenhouse") — Our Farming hero
+- farm/seedling-trays.jpg — Our Farming section
+- farm/farm-wide-view.jpg — About hero
+- farm/home-basket.jpg (ZIP "for-your-home") — About page
+- business/b2b-supply-chef.jpg (ZIP "for-your-business") — Business B2B section
+Not used from the ZIP (higher-resolution supplied versions kept): hero, 8 products. Home pathway cards keep the earlier full-size home/chef photos.
