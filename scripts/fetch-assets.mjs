@@ -65,8 +65,6 @@ const photos = [
 ];
 
 const clips = [
-  { path: "videos/intro-sunrise.mp4", poster: "images/video-posters/sunrise-poster.jpg", q: "sunrise farm field" },
-  { path: "videos/seed-growth.mp4", poster: "images/video-posters/seed-poster.jpg", q: "seed germination timelapse" },
   { path: "videos/polyhouse.mp4", poster: null, q: "hydroponic greenhouse" },
   { path: "videos/harvesting.mp4", poster: null, q: "harvesting lettuce" },
   { path: "videos/packing.mp4", poster: null, q: "packing vegetables" },
@@ -96,7 +94,8 @@ const SUPPLIED = new Set([
   ...["farm-sunrise", "seedling-closeup", "hydroponic-channels", "farm-harvesting", "vegetable-packing", "greenhouse-rows", "farm-wide-view", "seedling-trays", "home-basket"].map((n) => `images/farm/${n}.jpg`),
   ...["spinach", "green-sorrel", "bok-choy", "italian-basil", "coriander", "lettuce", "red-amaranthus", "purple-cabbage"].map((n) => `images/products/${n}.jpg`),
 ]);
-const want = (p) => !SUPPLIED.has(p) && (!only || p.includes(only)) && (force || !ledger[p]);
+// All site photos are now owner-supplied; only videos are fetched.
+const want = (p) => !p.startsWith("images/") && !SUPPLIED.has(p) && (!only || p.includes(only)) && (force || !ledger[p]);
 
 for (const item of photos) {
   if (!want(item.path)) continue;

@@ -50,7 +50,7 @@ Stock sites block scripted page access, so assets are pulled through the officia
 
 ## Assets
 
-All imagery is currently **generated placeholder illustration** — see `public/ASSETS.md` for the replacement brief and licence register. Regenerate placeholders with `npm run generate:placeholders`.
+All imagery is supplied by Hi Greens (small source files were AI-upscaled 4× with ESRGAN) — see `public/ASSETS.md` for the register.
 
 ## Content to confirm with the business before launch
 

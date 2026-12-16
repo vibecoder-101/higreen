@@ -14,7 +14,7 @@ import { ProductCatalogue } from "@/components/products/ProductCatalogue";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/shared/Button";
 import { ImageBand } from "@/components/home/ImageBand";
-import { getVideoAvailability } from "@/lib/media";
+import { getVideoAvailability, hasIntroFilm } from "@/lib/media";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -24,7 +24,7 @@ export default function HomePage() {
   const available = getVideoAvailability();
   return (
     <>
-      <CinematicIntro available={available} />
+      {hasIntroFilm() && <CinematicIntro />}
       <HomeHero />
       <Pathways />
       <HiGreensPromise />

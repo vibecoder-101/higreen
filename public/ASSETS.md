@@ -49,3 +49,13 @@ Files are crops of a labelled contact sheet (~250–580 px); filename labels and
 - farm/home-basket.jpg (ZIP "for-your-home") — About page
 - business/b2b-supply-chef.jpg (ZIP "for-your-business") — Business B2B section
 Not used from the ZIP (higher-resolution supplied versions kept): hero, 8 products. Home pathway cards keep the earlier full-size home/chef photos.
+
+## Upscaling and placeholder removal (Dec 2026)
+- All small owner-supplied photos (ZIP crops, mockup crops, contact-sheet tiles) were AI-upscaled 4× with ESRGAN (UpscalerJS esrgan-thick); the hero and home pathway photo 2×. No generated 3D illustrations remain.
+- Unlabelled contact-sheet tiles now used: produce-hero (misting greenhouse), final-cta (lettuce with roots), about-approach (water splash), order-hero (packed boxes), contact-hero (polyhouses and palms), leafy-greens-closeup (FAQ; seedlings in channel), instagram/farm-update-1…4.
+- brand/og-image.jpg is cropped from the home hero.
+
+## Video
+- videos/intro-seed-to-harvest.mp4 — owner-approved opening film, byte-for-byte copy (H.264 High, 1280×720, 24 fps, 19 s, 9.3 MB, faststart).
+- videos/intro-seed-to-harvest-mobile.mp4 — same footage re-encoded for phones (CRF 25, no audio, 3.1 MB); served at ≤767 px via <source media>.
+- video-posters/intro-seed-to-harvest-poster.jpg — first frame of the film.

@@ -21,7 +21,7 @@ export function InstagramGrid() {
           </Reveal>
           <Button href={site.instagram.url} variant="outline" icon={<InstagramIcon />}>Follow {site.instagram.handle}</Button>
         </div>
-        <Reveal stagger={0.06} className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <Reveal stagger={0.06} className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {instagramTiles.map((t) => (
             <a key={t.src} href={site.instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${site.instagram.handle} on Instagram`} className="group relative aspect-square overflow-hidden rounded-2xl bg-sage/30">
               <Image src={t.src} alt="" fill sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw" quality={70} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-premium)] group-hover:scale-110" />

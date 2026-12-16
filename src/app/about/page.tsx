@@ -89,7 +89,7 @@ export default function AboutPage() {
               <Button href="/why-hydroponics" variant="outline">Why Hydroponics</Button>
             </div>
           </Reveal>
-          <ImageReveal src={images.aboutApproach.src} alt={images.aboutApproach.alt} from="right" label="Our approach" className="aspect-[4/5] rounded-[1.75rem] lg:order-2" />
+          <ImageReveal src={images.aboutApproach.src} alt={images.aboutApproach.alt} from="right" label="Our approach" className="aspect-[4/3] rounded-[1.75rem] lg:order-2" />
         </div>
       </section>
 

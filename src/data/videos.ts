@@ -1,5 +1,5 @@
 /**
- * Central video configuration for the cinematic intro.
+ * Video configuration: the homepage opening film and the How We Grow clips.
  *
  * To add footage, drop the MP4 into public/videos/ using the filename
  * below (or run `npm run fetch:assets`). Availability is detected at build
@@ -9,7 +9,7 @@
  * Recommended: MP4 (H.264), 1920×1080, 24/30 fps, muted, ≤ 6 MB per clip.
  */
 export interface VideoClip {
-  id: "sunrise" | "seed" | "polyhouse" | "harvesting" | "packing";
+  id: "polyhouse" | "harvesting" | "packing";
   src: string;
   /** Optional lighter encode for small screens (e.g. 960×540). */
   mobileSrc?: string;
@@ -20,20 +20,6 @@ export interface VideoClip {
 }
 
 export const videos: Record<VideoClip["id"], VideoClip> = {
-  sunrise: {
-    id: "sunrise",
-    src: "/videos/intro-sunrise.mp4",
-    poster: "/images/video-posters/sunrise-poster.jpg",
-    alt: "Sunrise over green agricultural fields",
-    label: "Illustrative",
-  },
-  seed: {
-    id: "seed",
-    src: "/videos/seed-growth.mp4",
-    poster: "/images/video-posters/seed-poster.jpg",
-    alt: "A seed germinating into a small green seedling",
-    label: "Illustrative",
-  },
   polyhouse: {
     id: "polyhouse",
     src: "/videos/polyhouse.mp4",
@@ -56,3 +42,12 @@ export const videos: Record<VideoClip["id"], VideoClip> = {
     label: "Our approach",
   },
 };
+
+/** Approved homepage opening film (owner-supplied, kept byte-for-byte). 16:9, 1280×720, 24 fps, ~19 s. */
+export const introFilm = {
+  src: "/videos/intro-seed-to-harvest.mp4",
+  /** Same footage re-encoded (CRF 25, no audio) for phones: ~3 MB instead of ~9 MB. */
+  mobileSrc: "/videos/intro-seed-to-harvest-mobile.mp4",
+  poster: "/images/video-posters/intro-seed-to-harvest-poster.jpg",
+  alt: "A seed germinating and growing into fresh leafy vegetables",
+} as const;
