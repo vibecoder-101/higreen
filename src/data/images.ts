@@ -21,8 +21,10 @@ export const images = {
   orderHero: { src: "/images/farm/order-hero.jpg", alt: "Fresh greens served in a bowl" },
   contactHero: { src: "/images/farm/contact-hero.jpg", alt: "Evening light over the farm" },
   pathwayBusiness: { src: "/images/business/pathway-business.jpg", alt: "A chef in a restaurant kitchen holding a crate of fresh leafy greens beside racks of growing lettuce" },
-  businessHero: { src: "/images/business/business-hero.jpg", alt: "Crates of greens arranged for supply" },
-  franchise: { src: "/images/business/franchise.jpg", alt: "Polyhouses across open farmland" },
+  businessHero: { src: "/images/business/business-hero.jpg", alt: "Rows of green and red lettuce in a sunlit hydroponic greenhouse" },
+  b2bChef: { src: "/images/business/b2b-supply-chef.jpg", alt: "A chef handling fresh lettuce in crates in a restaurant kitchen" },
+  enquiryLettuce: { src: "/images/business/enquiry-lettuce.png", alt: "" },
+  franchise: { src: "/images/business/franchise.jpg", alt: "A long aisle between hydroponic channels of green and red lettuce under a polyhouse roof" },
   processHarvest: { src: "/images/process/harvest.jpg", alt: "A freshly harvested plant with roots" },
   processDeliver: { src: "/images/process/deliver.jpg", alt: "Packed crates of greens ready for delivery" },
 } as const;
