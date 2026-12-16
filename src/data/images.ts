@@ -5,7 +5,7 @@
  * licences are recorded in public/ASSETS.md.
  */
 export const images = {
-  /** Supplied hero asset — drop the generated greenhouse image at this exact path. */
+  /** Supplied by Hi Greens (cropped from the owner's hero mockup). */
   hero: { src: "/images/farm/hero-hydroponic-greenhouse.png", alt: "Rows of leafy greens growing in a sunlit hydroponic greenhouse" },
   farmWide: { src: "/images/farm/farm-wide-view.jpg", alt: "Wide view over farmland and polyhouses at dawn" },
   channels: { src: "/images/farm/hydroponic-growing-channels.jpg", alt: "Leafy greens growing along hydroponic channels" },
@@ -16,11 +16,11 @@ export const images = {
   sunrise: { src: "/images/farm/farm-sunrise.jpg", alt: "Morning light over farmland" },
   produceHero: { src: "/images/farm/produce-hero.jpg", alt: "Leafy greens growing in rows" },
   finalCta: { src: "/images/farm/final-cta.jpg", alt: "Hydroponic growing channels in warm evening light" },
-  pathwayHome: { src: "/images/farm/pathway-home.jpg", alt: "A bowl of fresh greens on a kitchen table" },
+  pathwayHome: { src: "/images/farm/pathway-home.jpg", alt: "A wicker basket of spinach, kale, chard and bok choy on a wooden kitchen counter in warm daylight" },
   aboutApproach: { src: "/images/farm/about-approach.jpg", alt: "Looking down a row of hydroponic growing channels" },
   orderHero: { src: "/images/farm/order-hero.jpg", alt: "Fresh greens served in a bowl" },
   contactHero: { src: "/images/farm/contact-hero.jpg", alt: "Evening light over the farm" },
-  pathwayBusiness: { src: "/images/business/pathway-business.jpg", alt: "Crates of fresh produce ready for business supply" },
+  pathwayBusiness: { src: "/images/business/pathway-business.jpg", alt: "A chef in a restaurant kitchen holding a crate of fresh leafy greens beside racks of growing lettuce" },
   businessHero: { src: "/images/business/business-hero.jpg", alt: "Crates of greens arranged for supply" },
   franchise: { src: "/images/business/franchise.jpg", alt: "Polyhouses across open farmland" },
   processHarvest: { src: "/images/process/harvest.jpg", alt: "A freshly harvested plant with roots" },

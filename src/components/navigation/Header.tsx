@@ -19,8 +19,8 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Forest-green header, constant 80px height.
- * Over a page's dark hero it starts transparent (with a soft top scrim for
- * contrast) and turns solid forest green with a hairline border on scroll.
+ * At the top of a page it is translucent forest with a blur; on scroll it
+ * turns solid forest green with a hairline border and shadow.
  */
 export function Header() {
   const pathname = usePathname();
@@ -49,7 +49,7 @@ export function Header() {
           "site-header fixed inset-x-0 top-0 z-50 h-20 bg-no-repeat text-ivory transition-[background-color,border-color,box-shadow] duration-500 ease-[var(--ease-premium)]",
           solid
             ? "border-b border-ivory/10 bg-forest shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)]"
-            : "border-b border-transparent bg-gradient-to-b from-forest/70 via-forest/25 to-transparent"
+            : "border-b border-transparent bg-forest/80 backdrop-blur-md"
         )}
       >
         <div className="container-x flex h-full items-center justify-between gap-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">

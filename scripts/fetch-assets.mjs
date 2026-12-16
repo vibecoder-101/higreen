@@ -14,7 +14,7 @@
  *
  * To pin a specific photo/video, set `id` on its entry below (the number in
  * the pexels.com URL) and re-run with --only=<path>.
- * The supplied hero (farm/hero-hydroponic-greenhouse.png) is never touched.
+ * Owner-supplied images (SUPPLIED below, plus the hero png) are never touched.
  */
 import sharp from "sharp";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, statSync } from "node:fs";
@@ -87,7 +87,13 @@ async function download(url) {
   if (!res.ok) throw new Error(`${res.status} downloading ${url}`);
   return Buffer.from(await res.arrayBuffer());
 }
-const want = (p) => (!only || p.includes(only)) && (force || !ledger[p]);
+// Images supplied by Hi Greens — never replaced by stock photos.
+const SUPPLIED = new Set([
+  "images/farm/pathway-home.jpg",
+  "images/business/pathway-business.jpg",
+  ...["spinach", "green-sorrel", "bok-choy", "italian-basil", "coriander", "lettuce", "red-amaranthus", "purple-cabbage"].map((n) => `images/products/${n}.jpg`),
+]);
+const want = (p) => !SUPPLIED.has(p) && (!only || p.includes(only)) && (force || !ledger[p]);
 
 for (const item of photos) {
   if (!want(item.path)) continue;

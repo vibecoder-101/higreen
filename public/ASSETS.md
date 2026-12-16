@@ -30,3 +30,10 @@ spinach.jpg · green-sorrel.jpg · bok-choy.jpg · italian-basil.jpg · coriande
 ## Videos — public/videos/ (MP4 H.264, ≤1920×1080, muted) + posters in images/video-posters/
 intro-sunrise.mp4 · seed-growth.mp4 · polyhouse.mp4 · harvesting.mp4 · packing.mp4
 A clip is used automatically once its file exists (checked at build time); until then its poster is shown.
+
+## Supplied by Hi Greens (owner-provided, Dec 2026)
+Licence/origin to be confirmed by the owner; not stock-fetched.
+- images/farm/hero-hydroponic-greenhouse.png — cropped from the owner's hero mockup (photo area only; left side is a blurred mirror under the forest overlay)
+- images/farm/pathway-home.jpg — leafy greens basket on kitchen counter
+- images/business/pathway-business.jpg — chef with crate of greens
+- images/products/{spinach,green-sorrel,bok-choy,italian-basil,coriander,lettuce,red-amaranthus,purple-cabbage}.jpg — 4:5 crops; white-background shots trimmed and padded
