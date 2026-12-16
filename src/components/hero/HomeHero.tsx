@@ -8,7 +8,7 @@ export function HomeHero() {
   return (
     <section id="home-hero" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-forest text-ivory">
       <div className="slow-zoom absolute inset-0 -z-10">
-        <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" quality={85} className="object-cover object-[78%_50%] md:object-right" />
+        <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" quality={85} className="object-cover object-[70%_40%] md:object-[50%_30%]" />
       </div>
       {/* Mobile: darken bottom where copy sits. Desktop: forest wash on the left, photo clear on the right (matches supplied mockup). */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/70 to-forest/10 md:bg-gradient-to-r md:from-forest md:from-15% md:via-forest/75 md:via-40% md:to-transparent md:to-70%" />
