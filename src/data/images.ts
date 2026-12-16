@@ -16,7 +16,7 @@ export const images = {
   seedlingCloseup: { src: "/images/farm/seedling-closeup.jpg", alt: "A young seedling with dew drops rising from dark soil" },
   greenhouseRows: { src: "/images/farm/greenhouse-rows.jpg", alt: "Rows of green and red lettuce under a greenhouse roof at sunrise" },
   homeBasket: { src: "/images/farm/home-basket.jpg", alt: "A basket of fresh herbs, lettuce and spinach in a home kitchen" },
-  sunrise: { src: "/images/farm/farm-sunrise.jpg", alt: "The sun rising over green fields and coconut palms" },
+  farmStory: { src: "/images/farm/farm-story-greenhouse.jpg", alt: "Rows of green and red lettuce in hydroponic channels inside a greenhouse at sunset" },
   produceHero: { src: "/images/farm/produce-hero.jpg", alt: "Misting sprays over rows of lettuce inside a greenhouse" },
   finalCta: { src: "/images/farm/final-cta.jpg", alt: "A hand lifting a fresh lettuce with its roots from a hydroponic channel" },
   pathwayHome: { src: "/images/farm/pathway-home.jpg", alt: "A wicker basket of spinach, kale, chard and bok choy on a wooden kitchen counter in warm daylight" },
