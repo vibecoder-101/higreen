@@ -1,5 +1,4 @@
 # Videos
 
-- `intro-seed-to-harvest.mp4` — approved homepage opening film (do not re-encode or replace).
-- `intro-seed-to-harvest-mobile.mp4` — lighter phone delivery of the same footage.
-- `polyhouse.mp4`, `harvesting.mp4`, `packing.mp4` — optional How We Grow clips. Add them with these names and they are detected automatically; until then their poster photos are shown.
+- `intro-hi-greens.mp4` — homepage opening: the two supplied brand films (seed to logo, then polyhouse build) joined with a 0.9 s crossfade, scaled to 1280×720. `-mobile` is the same edit at source size (848×478).
+- `b2b-polyhouse-showcase.mp4` — supplied business film, used as supplied. `-mobile` is a lighter encode without audio.

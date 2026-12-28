@@ -56,9 +56,9 @@ Not used from the ZIP (higher-resolution supplied versions kept): hero, 8 produc
 - brand/og-image.jpg is cropped from the home hero.
 
 ## Video
-- videos/intro-seed-to-harvest.mp4 — owner-approved opening film, byte-for-byte copy (H.264 High, 1280×720, 24 fps, 19 s, 9.3 MB, faststart).
-- videos/intro-seed-to-harvest-mobile.mp4 — same footage re-encoded for phones (CRF 25, no audio, 3.1 MB); served at ≤767 px via <source media>.
-- video-posters/intro-seed-to-harvest-poster.jpg — first frame of the film.
+- videos/intro-hi-greens.mp4 — opening film (28 Dec 2026): supplied films "seed to Hi Greens logo" then "polyhouse build" (each 848×478, 10 s), joined with a 0.9 s crossfade, Lanczos to 1280×720 + light unsharp, CRF 19, no audio, faststart. Replaces intro-seed-to-harvest.
+- videos/intro-hi-greens-mobile.mp4 — same edit at 848×478, CRF 24, served at ≤767 px.
+- video-posters/intro-hi-greens-poster.jpg — frame at 1.2 s.
 
 ## Supplied images — round 3 (5-image ZIP)
 
