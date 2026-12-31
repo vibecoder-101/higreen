@@ -109,15 +109,58 @@
 html[data-intro] .intro-root {
   display: block;
 }
-html[data-intro="exit"] .intro-root {
+html[data-intro="exit"] .intro-root,
+html[data-intro="skip"] .intro-root {
   pointer-events: none;
+}
+.intro-shade,
+.intro-sway {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+.intro-shade[data-ready] {
+  opacity: 0.17;
+}
+.intro-sway[data-ready] {
+  opacity: 1;
+}
+.intro-shade {
+  rotate: var(--turn, 0deg);
+  animation: intro-shade 7s ease-in-out infinite alternate;
+}
+@keyframes intro-shade {
+  from {
+    transform: translate(-1.5%, -1%) rotate(-2deg);
+  }
+  to {
+    transform: translate(1.5%, 1.5%) rotate(2.5deg);
+  }
+}
+.intro-sway {
+  translate: -50% -50%;
+  rotate: var(--turn);
+  animation: intro-sway 5.5s ease-in-out infinite alternate;
+}
+@keyframes intro-sway {
+  from {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(7px) rotate(3deg);
+  }
+}
+/* The animated logo lands exactly on the navbar logo, which stays hidden until then. */
+html[data-intro="play"] .site-header [data-logo],
+html[data-intro="exit"] .site-header [data-logo] {
+  visibility: hidden;
 }
 .site-header,
 .sticky-cta {
   transition: opacity 0.8s var(--ease-premium);
 }
-html[data-intro="play"],
-html[data-intro="play"] body {
+/* Scrolling returns while the logo rests, just before it flies: doing it mid-flight costs frames. */
+html[data-intro="play"]:not([data-intro-unlocked]),
+html[data-intro="play"]:not([data-intro-unlocked]) body {
   overflow: hidden;
 }
 html[data-intro="play"] .site-header,
@@ -152,9 +195,23 @@ html[data-intro="play"] .sticky-cta {
   }
 }
 
-/* Hold hero entrances until the intro hands over to the homepage. */
+/* Hold hero entrances until the intro hands over to the homepage. The copy sits
+   in place under cover meanwhile, already drawn, so the reveal stays smooth. */
 html[data-intro="play"] .rise-in,
-html[data-intro="play"] 
+html[data-intro="play"] .word-rise {
+  animation: none;
+}
+html[data-intro="play"] .settle {
+  animation-play-state: paused;
+}
+html[data-intro] .rise-in,
+html[data-intro] .word-rise {
+  will-change: transform, opacity;
+}
+html[data-intro] .settle {
+  will-change: scale;
+}
+
 /* Hydroponic diagram — slow, purposeful flow along the pipes. */
 @keyframes hydro-flow {
   to {
@@ -203,9 +260,6 @@ html[data-intro="play"]
   from {
     transform: translateY(125%) rotate(4deg);
   }
-}
-html[data-intro="play"] .word-rise {
-  animation-play-state: paused;
 }
 
 /* Hero photo settles slowly into place. */

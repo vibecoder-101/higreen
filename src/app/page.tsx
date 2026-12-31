@@ -14,7 +14,6 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { ProductCatalogue } from "@/components/products/ProductCatalogue";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/shared/Button";
-import { hasIntroFilm } from "@/lib/media";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {hasIntroFilm() && <CinematicIntro />}
+      <CinematicIntro />
       <HomeHero />
       <ProduceMarquee />
       <Pathways />

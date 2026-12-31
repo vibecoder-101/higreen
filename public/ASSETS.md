@@ -80,3 +80,9 @@ Supplied by the owner; AI-upscaled (ESRGAN) from the small originals, filenames 
 ## Full-screen heroes (17 Dec 2026)
 - videos/b2b-polyhouse-showcase.mp4 — supplied film, byte-for-byte; -mobile.mp4 is a lighter encode without audio. Background of About, Business and the Home business section.
 - Retired: farm-wide-view, greenhouse-rows, home-basket, business/franchise (sources too small for full-screen use).
+
+## Opening animation (31 Dec 2026)
+- logo/hi-greens-logo.svg, logo/hi-greens-mark.svg — official logo redrawn as vectors from the client's 1360×850 artwork. Replaces the approximated H mark. Ask the client for the original vector file and compare before print use.
+- videos/intro-land-to-logo.mp4, intro-land-to-logo-tall.mp4 — see videos/README.md. The supplied clip carries a Gemini watermark (lower right); in the wide film the Skip button sits over it. Use a clean export if one becomes available.
+- images/intro/leaf-1…4.webp — leaves cut out of the same client artwork; soft-1…3.webp are blurred copies for the foreground. shade.webp is the soft leaf shadow on the paper, made from the same leaves.
+- No longer used: videos/intro-hi-greens(.mp4, -mobile.mp4), video-posters/intro-hi-greens-poster.jpg.
