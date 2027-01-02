@@ -28,7 +28,7 @@ export function HowWeGrow() {
         if (!list) return;
         gsap.fromTo("[data-stem]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: 0.5 } });
         gsap.utils.toArray<HTMLElement>("[data-node]", root.current).forEach((node) => {
-          gsap.fromTo(node, { backgroundColor: "#073e19", color: "#a9b58a" }, { backgroundColor: "#f4f2dd", color: "#073e19", duration: 0.5, scrollTrigger: { trigger: node, start: "top 60%", once: true } });
+          gsap.fromTo(node, { backgroundColor: "#15382a", color: "#b2c19c" }, { backgroundColor: "#f4f2dd", color: "#15382a", duration: 0.5, scrollTrigger: { trigger: node, start: "top 60%", once: true } });
         });
       });
       return () => mm.revert();

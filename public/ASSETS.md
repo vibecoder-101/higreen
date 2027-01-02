@@ -86,3 +86,8 @@ Supplied by the owner; AI-upscaled (ESRGAN) from the small originals, filenames 
 - videos/intro-land-to-logo.mp4, intro-land-to-logo-tall.mp4 — see videos/README.md. The supplied clip carries a Gemini watermark (lower right); in the wide film the Skip button sits over it. Use a clean export if one becomes available.
 - images/intro/leaf-1…4.webp — leaves cut out of the same client artwork; soft-1…3.webp are blurred copies for the foreground. shade.webp is the soft leaf shadow on the paper, made from the same leaves.
 - No longer used: videos/intro-hi-greens(.mp4, -mobile.mp4), video-posters/intro-hi-greens-poster.jpg.
+
+## Growhouse section (2 Jan 2027)
+- models/growhouse/soil-color.webp, soil-normal.webp, sky.png — generated for this site by script; no third-party material.
+- images/brand/growhouse.webp — still of the finished 3D building, shown where the live version cannot run.
+- The reference clip for this section (WhatsApp, 27 Dec 2026) was used for direction only and is not on the site.

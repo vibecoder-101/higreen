@@ -24,6 +24,8 @@ export const images = {
   farmingHero: { src: "/images/farm/01_polyhouse_leafy_greens.jpg", alt: "Rows of green and red lettuce growing in hydroponic channels inside a sunlit polyhouse" },
   b2bChef: { src: "/images/farm/04_chef_fresh_greens.jpg", alt: "A chef handling fresh leafy greens in a commercial kitchen" },
   franchise: { src: "/images/farm/seedling-trays.jpg", alt: "Young leafy plants growing from net pots along white hydroponic channels" },
+  /** Still of the 3D growhouse (components/growhouse), for reduced motion and browsers without WebGL. */
+  growhouse: { src: "/images/brand/growhouse.webp", alt: "A finished growhouse: a steel frame under clear film, with rows of leafy greens growing inside" },
 } as const;
 
 /** Square farm tiles for the Instagram section. */

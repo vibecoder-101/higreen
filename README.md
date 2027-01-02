@@ -1,6 +1,6 @@
 # Hi Greens — website
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · Framer Motion (small UI only) · Lucide · Zod.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · three.js (home growhouse only, loaded on its own) · Framer Motion (small UI only) · Lucide · Zod.
 
 ```bash
 npm install
@@ -32,7 +32,16 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain (canonical URLs, sitemap, Op
 - The film's paths and the logo's exact position in its last frame are in `src/data/videos.ts` (`introFilm`); if the film is re-cut, update `mark` there. If the film cannot play (autoplay refused, missing, no progress for 3 s), the logo grows from a drop of water instead, drawn in code (`intro/markMotion.ts`).
 - The logo is one set of vectors, `src/components/shared/logoPaths.ts`, used by the navbar, footer and intro (`shared/Wordmark.tsx`). Standalone files: `public/logo/`.
 - The business film (`public/videos/b2b-polyhouse-showcase.mp4`) is the moving background of About, Business and the Home business section (`shared/FilmLayer`).
-- Scroll animation is GSAP only (`shared/Reveal`, `shared/ImageReveal`, `shared/PageHero`, `storytelling/HowWeGrow`). Reveals play once, nothing is pinned, and phones get simple fades. Framer Motion is used only for the mobile menu and FAQ accordion.
+- Scroll animation is GSAP only (`shared/Reveal`, `shared/ImageReveal`, `shared/PageHero`, `storytelling/HowWeGrow`). Reveals play once and phones get simple fades. Only the growhouse section below is pinned. Framer Motion is used only for the mobile menu and FAQ accordion.
+
+## Growhouse section (home, "Grown with care. Delivered fresh.")
+
+- A polyhouse builds itself as the visitor scrolls: ground levelled → footprint marked → columns, hoops and bracing → film cover → hydroponic channels → greens. Scrolling back takes it apart. Live 3D, no video.
+- `src/components/growhouse/GrowhouseStage.tsx` connects scroll to the scene and the four captions. `scene/plan.ts` holds the building's dimensions and the moment each caption completes (`CHAPTERS`). `scene/frame.ts` is the steel, `cover.ts` the film, `ground.ts` the site, `greens.ts` the crop, and `index.ts` the light and camera (`WIDE` and `TALL` shots). Captions are in `home/Promise.tsx`. Layout and section height are in the "Growhouse" block of `globals.css`.
+- It loads after the opening, once the page is idle, or sooner if the visitor scrolls near it. If a device cannot keep up, it lowers the picture's sharpness by itself.
+- A still picture (`images/brand/growhouse.webp`) is shown instead with `prefers-reduced-motion`, without WebGL or JavaScript, and in very short windows. If the building's look changes, export that picture again from the finished scene at 1800×600.
+- The sky reflected in the steel is prepared ahead of time: edit `scripts/bake-growhouse-sky.mjs`, then run `npm run bake:sky`.
+- In development, `__growhouse.hold(0.6)` in the browser console freezes the build at that point (0 to 1); `__growhouse.hold(null)` hands it back to scroll.
 
 ## Fetching photos & videos (Pexels API)
 
